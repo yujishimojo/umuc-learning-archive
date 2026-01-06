@@ -1,0 +1,2073 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-8.5.10">
+    
+    
+      
+        <title>CMSC350 - Data Structures and Analysis - UMUC Learning Archive</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.975780f9.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.2505c338.min.css">
+        
+      
+      
+
+    
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="None" data-md-color-accent="None">
+  
+    
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#cmsc350-data-structures-and-analysis" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="UMUC Learning Archive" class="md-header__button md-logo" aria-label="UMUC Learning Archive" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            UMUC Learning Archive
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              CMSC350 - Data Structures and Analysis
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="UMUC Learning Archive" class="md-nav__button md-logo" aria-label="UMUC Learning Archive" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    UMUC Learning Archive
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        Course List
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cmsc335-object-oriented-and-concurrent-programming/" class="md-nav__link">
+        CMSC335 - Object-Oriented and Concurrent Programming
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+    
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          CMSC350 - Data Structures and Analysis
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        CMSC350 - Data Structures and Analysis
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#week1-topic1" class="md-nav__link">
+    Week1 Topic1
+  </a>
+  
+    <nav class="md-nav" aria-label="Week1 Topic1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week1-topic2" class="md-nav__link">
+    Week1 Topic2
+  </a>
+  
+    <nav class="md-nav" aria-label="Week1 Topic2">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_1" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_1" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#homework1" class="md-nav__link">
+    Homework1
+  </a>
+  
+    <nav class="md-nav" aria-label="Homework1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#description" class="md-nav__link">
+    Description
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_2" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week2-dq1" class="md-nav__link">
+    Week2 DQ1
+  </a>
+  
+    <nav class="md-nav" aria-label="Week2 DQ1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_2" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_3" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week2-dq4" class="md-nav__link">
+    Week2 DQ4
+  </a>
+  
+    <nav class="md-nav" aria-label="Week2 DQ4">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_3" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_4" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#project1" class="md-nav__link">
+    Project1
+  </a>
+  
+    <nav class="md-nav" aria-label="Project1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#description_1" class="md-nav__link">
+    Description
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#class-diagram" class="md-nav__link">
+    Class Diagram
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#github-repository" class="md-nav__link">
+    GitHub Repository
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-case" class="md-nav__link">
+    Test Case
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week3-dq1" class="md-nav__link">
+    Week3 DQ1
+  </a>
+  
+    <nav class="md-nav" aria-label="Week3 DQ1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_4" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_5" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week3-dq4" class="md-nav__link">
+    Week3 DQ4
+  </a>
+  
+    <nav class="md-nav" aria-label="Week3 DQ4">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_5" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_6" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#homework2" class="md-nav__link">
+    Homework2
+  </a>
+  
+    <nav class="md-nav" aria-label="Homework2">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#description_2" class="md-nav__link">
+    Description
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_7" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week4-topic1" class="md-nav__link">
+    Week4 Topic1
+  </a>
+  
+    <nav class="md-nav" aria-label="Week4 Topic1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_6" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_8" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#project2" class="md-nav__link">
+    Project2
+  </a>
+  
+    <nav class="md-nav" aria-label="Project2">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#description_3" class="md-nav__link">
+    Description
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#class-diagram_1" class="md-nav__link">
+    Class Diagram
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#github-repository_1" class="md-nav__link">
+    GitHub Repository
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#method-summary" class="md-nav__link">
+    Method Summary
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week5-topic1" class="md-nav__link">
+    Week5 Topic1
+  </a>
+  
+    <nav class="md-nav" aria-label="Week5 Topic1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_7" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_9" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week5-topic4" class="md-nav__link">
+    Week5 Topic4
+  </a>
+  
+    <nav class="md-nav" aria-label="Week5 Topic4">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_8" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_10" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#homework3" class="md-nav__link">
+    Homework3
+  </a>
+  
+    <nav class="md-nav" aria-label="Homework3">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#description_4" class="md-nav__link">
+    Description
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_11" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week6-topic3" class="md-nav__link">
+    Week6 Topic3
+  </a>
+  
+    <nav class="md-nav" aria-label="Week6 Topic3">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_9" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_12" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week6-topic5" class="md-nav__link">
+    Week6 Topic5
+  </a>
+  
+    <nav class="md-nav" aria-label="Week6 Topic5">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_10" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_13" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#project3" class="md-nav__link">
+    Project3
+  </a>
+  
+    <nav class="md-nav" aria-label="Project3">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#description_5" class="md-nav__link">
+    Description
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#class-diagram_2" class="md-nav__link">
+    Class Diagram
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#github-repository_2" class="md-nav__link">
+    GitHub Repository
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-case_1" class="md-nav__link">
+    Test Case
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week7-dq3" class="md-nav__link">
+    Week7 DQ3
+  </a>
+  
+    <nav class="md-nav" aria-label="Week7 DQ3">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_11" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_14" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week7-dq5" class="md-nav__link">
+    Week7 DQ5
+  </a>
+  
+    <nav class="md-nav" aria-label="Week7 DQ5">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_12" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_15" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#final-project" class="md-nav__link">
+    Final Project
+  </a>
+  
+    <nav class="md-nav" aria-label="Final Project">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#description_6" class="md-nav__link">
+    Description
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#class-diagram_3" class="md-nav__link">
+    Class Diagram
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#github-repository_3" class="md-nav__link">
+    GitHub Repository
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-case_2" class="md-nav__link">
+    Test Case
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mrkt310-marketing-principles/" class="md-nav__link">
+        MRKT310 - Marketing Principles
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cmsc405-computer-graphics/" class="md-nav__link">
+        CMSC405 - Computer Graphics
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cmsc325-game-design-and-development/" class="md-nav__link">
+        CMSC325 - Game Design and Development
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bmgt317-decision-making/" class="md-nav__link">
+        BMGT317 - Decision Making
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cmsc330-advanced-programming-languages/" class="md-nav__link">
+        CMSC330 - Advanced Programming Languages
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../acct220-principles-of-accounting-i/" class="md-nav__link">
+        ACCT220 - Principles of Accounting I
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../econ103-economics-in-the-information-age/" class="md-nav__link">
+        ECON103 - Economics in the Information Age
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hist364-emergence-of-modern-america-1900-to-1945/" class="md-nav__link">
+        HIST364 - Emergence of Modern America 1900 to 1945
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cmsc412-operating-systems/" class="md-nav__link">
+        CMSC412 - Operating Systems
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cmis330-software-engineering-principles-and-techniques/" class="md-nav__link">
+        CMIS330 - Software Engineering Principles and Techniques
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../libs150-information-literacy-and-research-methods/" class="md-nav__link">
+        LIBS150 - Information Literacy and Research Methods
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cmsc430-theory-of-language-translation/" class="md-nav__link">
+        CMSC430 - Theory of Language Translation
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cmis320-relational-database-concepts-and-applications/" class="md-nav__link">
+        CMIS320 - Relational Database Concepts and Applications
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cmis435-computer-networking/" class="md-nav__link">
+        CMIS435 - Computer Networking
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wrtg393-advanced-technical-writing/" class="md-nav__link">
+        WRTG393 - Advanced Technical Writing
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cmsc495-current-trends-and-projects-in-computer-science/" class="md-nav__link">
+        CMSC495 - Current Trends and Projects in Computer Science
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#week1-topic1" class="md-nav__link">
+    Week1 Topic1
+  </a>
+  
+    <nav class="md-nav" aria-label="Week1 Topic1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week1-topic2" class="md-nav__link">
+    Week1 Topic2
+  </a>
+  
+    <nav class="md-nav" aria-label="Week1 Topic2">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_1" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_1" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#homework1" class="md-nav__link">
+    Homework1
+  </a>
+  
+    <nav class="md-nav" aria-label="Homework1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#description" class="md-nav__link">
+    Description
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_2" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week2-dq1" class="md-nav__link">
+    Week2 DQ1
+  </a>
+  
+    <nav class="md-nav" aria-label="Week2 DQ1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_2" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_3" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week2-dq4" class="md-nav__link">
+    Week2 DQ4
+  </a>
+  
+    <nav class="md-nav" aria-label="Week2 DQ4">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_3" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_4" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#project1" class="md-nav__link">
+    Project1
+  </a>
+  
+    <nav class="md-nav" aria-label="Project1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#description_1" class="md-nav__link">
+    Description
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#class-diagram" class="md-nav__link">
+    Class Diagram
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#github-repository" class="md-nav__link">
+    GitHub Repository
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-case" class="md-nav__link">
+    Test Case
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week3-dq1" class="md-nav__link">
+    Week3 DQ1
+  </a>
+  
+    <nav class="md-nav" aria-label="Week3 DQ1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_4" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_5" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week3-dq4" class="md-nav__link">
+    Week3 DQ4
+  </a>
+  
+    <nav class="md-nav" aria-label="Week3 DQ4">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_5" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_6" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#homework2" class="md-nav__link">
+    Homework2
+  </a>
+  
+    <nav class="md-nav" aria-label="Homework2">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#description_2" class="md-nav__link">
+    Description
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_7" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week4-topic1" class="md-nav__link">
+    Week4 Topic1
+  </a>
+  
+    <nav class="md-nav" aria-label="Week4 Topic1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_6" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_8" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#project2" class="md-nav__link">
+    Project2
+  </a>
+  
+    <nav class="md-nav" aria-label="Project2">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#description_3" class="md-nav__link">
+    Description
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#class-diagram_1" class="md-nav__link">
+    Class Diagram
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#github-repository_1" class="md-nav__link">
+    GitHub Repository
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#method-summary" class="md-nav__link">
+    Method Summary
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week5-topic1" class="md-nav__link">
+    Week5 Topic1
+  </a>
+  
+    <nav class="md-nav" aria-label="Week5 Topic1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_7" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_9" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week5-topic4" class="md-nav__link">
+    Week5 Topic4
+  </a>
+  
+    <nav class="md-nav" aria-label="Week5 Topic4">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_8" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_10" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#homework3" class="md-nav__link">
+    Homework3
+  </a>
+  
+    <nav class="md-nav" aria-label="Homework3">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#description_4" class="md-nav__link">
+    Description
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_11" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week6-topic3" class="md-nav__link">
+    Week6 Topic3
+  </a>
+  
+    <nav class="md-nav" aria-label="Week6 Topic3">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_9" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_12" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week6-topic5" class="md-nav__link">
+    Week6 Topic5
+  </a>
+  
+    <nav class="md-nav" aria-label="Week6 Topic5">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_10" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_13" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#project3" class="md-nav__link">
+    Project3
+  </a>
+  
+    <nav class="md-nav" aria-label="Project3">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#description_5" class="md-nav__link">
+    Description
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#class-diagram_2" class="md-nav__link">
+    Class Diagram
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#github-repository_2" class="md-nav__link">
+    GitHub Repository
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-case_1" class="md-nav__link">
+    Test Case
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week7-dq3" class="md-nav__link">
+    Week7 DQ3
+  </a>
+  
+    <nav class="md-nav" aria-label="Week7 DQ3">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_11" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_14" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week7-dq5" class="md-nav__link">
+    Week7 DQ5
+  </a>
+  
+    <nav class="md-nav" aria-label="Week7 DQ5">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_12" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_15" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#final-project" class="md-nav__link">
+    Final Project
+  </a>
+  
+    <nav class="md-nav" aria-label="Final Project">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#description_6" class="md-nav__link">
+    Description
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#class-diagram_3" class="md-nav__link">
+    Class Diagram
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#github-repository_3" class="md-nav__link">
+    GitHub Repository
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-case_2" class="md-nav__link">
+    Test Case
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+<h1 id="cmsc350-data-structures-and-analysis">CMSC350 - Data Structures and Analysis</h1>
+<h2 id="week1-topic1">Week1 Topic1</h2>
+<h3 id="question">Question</h3>
+<p>In addition to time complexity, there are several other factors like CPU speed, compiler optimization, memory access speed, &amp; data input efficiency. Based on your understanding, which one is most important? Why?  </p>
+<h3 id="answer">Answer</h3>
+<p>For PCs, memory access speed is the most important, because what users expect the most is high multitasking performance.  </p>
+<p>On the other hand, for servers, data input efficiency is the most important, especially for database systems. If there is a disk I/O bottleneck on a system, its performance will be decreasing significantly.  </p>
+<p>Of course, CPU is important as well, but I think CPU performance can not only be measured by clock speeds. It depends on CPU architectures due to differences in vendors.  </p>
+<h2 id="week1-topic2">Week1 Topic2</h2>
+<h3 id="question_1">Question</h3>
+<p>Chapter 1 discusses 'Software Quality' related topics in detail. Do not look at it right now :-) When you hear the term 'Software Quality', what comes to your mind right away? Explain in your own words.   </p>
+<h3 id="answer_1">Answer</h3>
+<p>From the aspect of "Software Quality" for business, you should include not only highly functional programs, but also well-written software design documents such as class diagrams, table definitions, ER diagrams, wire frames, also test data and test cases.  </p>
+<h2 id="homework1">Homework1</h2>
+<h3 id="description">Description</h3>
+<p>Do the following Exercises in Lewis and Chase (pp 24-25)  </p>
+<ul>
+<li>EX 2.1</li>
+<li>EX 2.2</li>
+<li>EX 2.3</li>
+<li>EX 2.4</li>
+<li>EX 2.5</li>
+</ul>
+<h3 id="answer_2">Answer</h3>
+<p><a href="../assets/CMSC350_Homework1.pdf">CMSC350_Homework1.pdf</a>  </p>
+<h2 id="week2-dq1">Week2 DQ1</h2>
+<h3 id="question_2">Question</h3>
+<p>As listed under Course Content, I developed the following multimedia tutorial/lecture on inheritance &amp; polymorphism. Turn ON your speakers to hear the audio before opening these links in a new tab to play these Flash videos:   </p>
+<p><a href="http://sites.google.com/site/jeyak7/inheritance1.swf">http://sites.google.com/site/jeyak7/inheritance1.swf</a> (Part 1)<br />
+<a href="http://sites.google.com/site/jeyak7/inheritance2.swf">http://sites.google.com/site/jeyak7/inheritance2.swf</a> (Part 2)  </p>
+<p>You can find the PowerPoint presentation and code in this zip:<br />
+<a href="http://sites.google.com/site/jeyak7/inheritance.zip">http://sites.google.com/site/jeyak7/inheritance.zip</a>  </p>
+<p>Give an example where polymorphism is appropriate, and explain why you think it is a reasonable example. No need for code here, just the names of a few classes and at least one polymorphic method. You may find it helpful to consider some fields (attributes, instance variables) that are common to a parent class, and some others that are unique to each child class. This will require at least one parent and two child classes.   </p>
+<p>You may find the following presentations helpful too - they are focused on interfaces, but cover many other aspects of Java programming along the way:<br />
+<a href="http://sandsduchon.org/duchon/interfaces/InterfacesPart1.pdf">http://sandsduchon.org/duchon/interfaces/InterfacesPart1.pdf</a><br />
+<a href="http://sandsduchon.org/duchon/interfaces/InterfacesPart2.pdf">http://sandsduchon.org/duchon/interfaces/InterfacesPart2.pdf</a><br />
+<a href="http://sandsduchon.org/duchon/math/trees.html">http://sandsduchon.org/duchon/math/trees.html</a><br />
+<a href="http://sandsduchon.org/duchon/jdk/Java-Exceptions.html">http://sandsduchon.org/duchon/jdk/Java-Exceptions.html</a>  </p>
+<h3 id="answer_3">Answer</h3>
+<p>Polymorphism is a mechanism in object-oriented programming that enables to the programmer to send a message to objects but make them work differently as a function of each objects. The advantage of using polymorphism is that the programmer doesn't have to modify the caller method to change the program behaviors.  </p>
+<p>For example, if there are three classes named Shape, Rectangle, and Triangle, and Shape is the parent of other two classes, polymorphism is utilized. If you want to calculate the area of them, you can define a getArea method in Shape class as an abstract method. The function of this method is only to draw. Then, you can define another getArea methods, in which are implemented detailed functions, in Rectangle and Triangle class.  </p>
+<p>Method overloading is one of the most important functions to work polymorphism that is to define two or more methods of a same name with a different return value and number/type of arguments within the same class.  </p>
+<h2 id="week2-dq4">Week2 DQ4</h2>
+<h3 id="question_3">Question</h3>
+<p>Evaluate the following postfix expressions, then create one of your own and evaluate that also.<br />
+8 7 6 5 - - -<br />
+8 7 - 6 5 - -<br />
+8 7 - 6 - 5 -<br />
+8 7 6 - - 5 -<br />
+8 7 6 - 5 - -  </p>
+<h3 id="answer_4">Answer</h3>
+<p>(1) 8 7 6 5 - - -<br />
+= 8 7 1 - -<br />
+= 8 6 -<br />
+= 2  </p>
+<p>(2) 8 7 - 6 5 - -<br />
+= 1 6 5 - -<br />
+= 1 1 -<br />
+= 0  </p>
+<p>(3) 8 7 - 6 - 5 -<br />
+= 1 6 - 5 -<br />
+= -5 5 -<br />
+= -10  </p>
+<p>(4) 8 7 6 - - 5 -<br />
+= 8 1 - 5 -<br />
+= 7 5 -<br />
+= 2  </p>
+<p>(5) 8 7 6 - 5 - -<br />
+= 8 1 5 - -<br />
+= 8 -4 -<br />
+= 12  </p>
+<p>Here is my own:<br />
+3 4 + 6 2 - * 4 /<br />
+= 7 6 2 - * 4 /<br />
+= 7 4 * 4 /<br />
+= 28 4 /<br />
+= 7  </p>
+<h2 id="project1">Project1</h2>
+<h3 id="description_1">Description</h3>
+<p>Do Programming Project PP 3.7 on pg 67 of Lewis and Chase.  </p>
+<h3 id="class-diagram">Class Diagram</h3>
+<p><img alt="ClassDiagram(InfixToPostfixTranslator).png" src="../assets/ClassDiagram%28InfixToPostfixTranslator%29.png" />  </p>
+<h3 id="github-repository">GitHub Repository</h3>
+<p><a href="https://github.com/yujishimojo/CMSC350_InfixToPostfixTranslator">https://github.com/yujishimojo/CMSC350_InfixToPostfixTranslator</a>  </p>
+<ul>
+<li>InfixToPostfixTranslator.java</li>
+</ul>
+<h3 id="test-case">Test Case</h3>
+<p><a href="../assets/TestCase%28InfixToPostfixTranslator%29.pdf">TestCase(InfixToPostfixTranslator).pdf</a>  </p>
+<h2 id="week3-dq1">Week3 DQ1</h2>
+<h3 id="question_4">Question</h3>
+<p>Describe an interesting application/analogy of the linked list data structure.   </p>
+<h3 id="answer_5">Answer</h3>
+<p>LinkedList is suited for a FIFO (queue) data structure, because when inserting an element into a LinkedList, it is not reallocated elements unlike ArrayList. Queue is utilized for such as waiting print jobs of a network printer on a LAN.  </p>
+<h2 id="week3-dq4">Week3 DQ4</h2>
+<h3 id="question_5">Question</h3>
+<p>How does memory consumption vary between linked lists and arrays for storing n items?  </p>
+<h3 id="answer_6">Answer</h3>
+<p>According to an article by Chris Bailey, Java Service Architect, IBM, if you compare an array list and a linked list, an array list's memory consumption is 4 bytes per entry, and a linked list's memory consumption is 24 bytes per entry because<br />
+each its entry needs both value area and address area.  </p>
+<p>Incidentally, an array list reserves more memory area than a linked list does initially. Because an array list creates ten entries, although a linked list does an entry initially.  </p>
+<h2 id="homework2">Homework2</h2>
+<h3 id="description_2">Description</h3>
+<p>Do the following Exercises in Lewis and Chase (pp 66 and 96)  </p>
+<ul>
+<li>EX 3.4</li>
+<li>EX 3.5</li>
+<li>EX 4.1</li>
+<li>EX 4.2</li>
+<li>EX 4.4</li>
+<li>EX 4.5</li>
+</ul>
+<h3 id="answer_7">Answer</h3>
+<p><a href="../assets/CMSC350_Homework2.pdf">CMSC350_Homework2.pdf</a>  </p>
+<h2 id="week4-topic1">Week4 Topic1</h2>
+<h3 id="question_6">Question</h3>
+<p>Describe a real-world scenario or an interesting application of the stack (LIFO) data structure. Try to write something new, instead of repeating popular ones already posted in the forum.   </p>
+<h3 id="answer_8">Answer</h3>
+<p>An example of stack is Tetris game, which is one of the most popular computer games in the world. When you fit falling pieces of blocks in suitable place, blocks will disappear in order from the top.  </p>
+<h2 id="project2">Project2</h2>
+<h3 id="description_3">Description</h3>
+<p>Do Programming Project PP 6.14 on pg 182 of Lewis and Chase, implementing a doubly linked list class.</p>
+<ul>
+<li>You will want to ask questions to clarify the requirements of this project.</li>
+<li>You will want many test cases to make sure your program is behaving correctly.</li>
+<li>I strongly suggest using a Spiral Development approach - this is a rather long program with lots of pieces.</li>
+</ul>
+<h3 id="class-diagram_1">Class Diagram</h3>
+<p><img alt="ClassDiagram(TestDoubleOrderedList).png" src="../assets/ClassDiagram%28TestDoubleOrderedList%29.png" />  </p>
+<h3 id="github-repository_1">GitHub Repository</h3>
+<p><a href="https://github.com/yujishimojo/CMSC350_TestDoubleOrderedList">https://github.com/yujishimojo/CMSC350_TestDoubleOrderedList</a>  </p>
+<ul>
+<li>DoubleIterator.java</li>
+<li>DoubleReverseIterator.java</li>
+<li>DoubleNode</li>
+<li>DoubleOrderedList.java</li>
+<li>DoubleList.java</li>
+<li>TestDoubleOrderedList.java</li>
+</ul>
+<h3 id="method-summary">Method Summary</h3>
+<p><a href="../assets/MethodSummary%28TestDoubleOrderedList%29.pdf">MethodSummary(TestDoubleOrderedList).pdf</a>  </p>
+<h2 id="week5-topic1">Week5 Topic1</h2>
+<h3 id="question_7">Question</h3>
+<p>Describe an interesting application of recursion. Try to find applications outside our class. If you do, please give good citations.  </p>
+<h3 id="answer_9">Answer</h3>
+<p>An example of a recursive function is DNS (Domain Name System) resolvers. A DNS resolver sends queries to DNS name servers recursively in order to find out DNS resource records for a specific domain.  </p>
+<h2 id="week5-topic4">Week5 Topic4</h2>
+<h3 id="question_8">Question</h3>
+<p>Here is the equation to compute nth Fibonacci number fib(n) where:  </p>
+<p>fib(n) = 1, if n = 1 or 2<br />
+= fib(n-1) + fib(n-2) when n &gt; 2  </p>
+<p>Implement a recursive solution based on this equation. What is the time complexity? Is it possible to write more optimal iterative version? What is the time complexity?   </p>
+<h3 id="answer_10">Answer</h3>
+<p>Time complexity for recursive solution is (2^n) and for iterative solution is O(n). My code is as below.   </p>
+<div class="highlight"><pre><span></span><code><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">FibonacciCalculator</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// Recursive solution</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">recurseFib</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">           </span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">recurseFib</span><span class="p">(</span><span class="n">n</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">recurseFib</span><span class="p">(</span><span class="n">n</span><span class="o">-</span><span class="mi">2</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// Iterative solution</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">iterateFib</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">f0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">f1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">f2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">f0</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">f1</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">==</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">f2</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">for</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">f0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">f1</span><span class="p">;</span>
+<span class="w">                </span><span class="n">f1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">f2</span><span class="p">;</span>
+<span class="w">                </span><span class="n">f2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">f1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">f0</span><span class="p">;</span>
+<span class="w">            </span><span class="p">}</span><span class="w">           </span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">f2</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="homework3">Homework3</h2>
+<h3 id="description_4">Description</h3>
+<p>Do ONE of the following Exercises in Lewis and Chase (pg 205)</p>
+<ul>
+<li>EX 7.8 or</li>
+<li>EX 7.10</li>
+</ul>
+<h3 id="answer_11">Answer</h3>
+<p><a href="../assets/TowersOfHanoi.pdf">TowersOfHanoi.pdf</a>  </p>
+<h2 id="week6-topic3">Week6 Topic3</h2>
+<h3 id="question_9">Question</h3>
+<p>Which sorting algorithm is the most useful one, when the input elements are already almost sorted? Let us define the problem more precisely: Let us say we have an input array of n elements. Each element's position in the input array is guaranteed to be maximum k positions away from its sorted position in the output array. Let us assume k is very small compared to n. Which algorithm is the best for this scenario? Feel free to make a few minor changes to any algorithm to improve the efficiency. Hint: Algorithm should run in O(kn) time (since k is a constant, it is really O(n) time).  </p>
+<h3 id="answer_12">Answer</h3>
+<p>I also agree with the idea that the insertion sort is the most useful on small or almost sorted lists because it compares elements in order from the front. Conversely, the worst case time complexity when the list is in descending order is O(n^2).  </p>
+<h2 id="week6-topic5">Week6 Topic5</h2>
+<h3 id="question_10">Question</h3>
+<p>Quick Sort has the worst case time complexity of O(n2) while the average case time complexity is O(n log n). Do a limited research in the web and explain about it in your own words.  </p>
+<h3 id="answer_13">Answer</h3>
+<p>The reason why average time complexity of Quick Sort is O(n log n) is that the number of elements in divided groups decrease at a rapid rate. It will averagely be half every time items are divided. When the number becomes one, the sort is finished. If the number would be half every time dividing into m groups, the number of groups would be n/2m. When n/2m is one, m is log2n.  </p>
+<h2 id="project3">Project3</h2>
+<h3 id="description_5">Description</h3>
+<p>Do Programming Project PP 8.3 on pg 239 of Lewis and Chase, comparing sorting algorithms.</p>
+<ul>
+<li>You should test these algorithms on a variety of lists - which can be just lists of integers.</li>
+<li>Try some small lists, some large lists. I suggest creating lists of integers using the random number generator class java.util.Random.</li>
+<li>Document your experiments and results.</li>
+<li>You will want to ask questions to clarify the requirements of this project.</li>
+<li>You will want many test cases to make sure your program is behaving correctly.</li>
+<li>I strongly suggest using a Spiral Development approach - this is a rather long program with lots of pieces.</li>
+</ul>
+<h3 id="class-diagram_2">Class Diagram</h3>
+<p><img alt="ClassDiagram(SortingTest).png" src="../assets/ClassDiagram%28SortingTest%29.png" />  </p>
+<h3 id="github-repository_2">GitHub Repository</h3>
+<p><a href="https://github.com/yujishimojo/CMSC350_SortingTest">https://github.com/yujishimojo/CMSC350_SortingTest</a>  </p>
+<ul>
+<li>SortingTest.java</li>
+</ul>
+<h3 id="test-case_1">Test Case</h3>
+<p><a href="../assets/SortingTestCases.pdf">SortingTestCases.pdf</a></p>
+<h2 id="week7-dq3">Week7 DQ3</h2>
+<h3 id="question_11">Question</h3>
+<p>Given a specific node in binary search tree, how can you find the immediate larger element in the tree?  </p>
+<h3 id="answer_14">Answer</h3>
+<p>To find the immediate larger node in binary search tree, you should look at the right child of the given node. This is because a property of BST, that a node should be smaller than the right child of it and larger than the left child of it.  </p>
+<h2 id="week7-dq5">Week7 DQ5</h2>
+<h3 id="question_12">Question</h3>
+<p>Details of various operations in AVL trees and Red/Black trees can make your head spin :-( What is so special about these trees that makes them better than plan binary search trees? Try to give a simple explain in your own words.   </p>
+<h3 id="answer_15">Answer</h3>
+<p>In an AVL tree, height difference between the right children and the left children is up to 1.  </p>
+<p>In a Red/Black tree, all the nodes are red or black. The root node is black. All the children of red nodes are black and all the parents of red nodes are black conversely. It should have the same numbers of black nodes from the root to any nodes which don't have a child.  </p>
+<p>Both of the trees are self-balancing binary search trees, which make more efficient to search than standard binary search trees.  </p>
+<h2 id="final-project">Final Project</h2>
+<h3 id="description_6">Description</h3>
+<p>Do Programming Project PP 10.8 on pg 330 of Lewis and Chase, implementing the AVL algorithm on a binary search tree.</p>
+<ul>
+<li>Start with the attached code: BinarySearchTreeND.java</li>
+<li>We will compare my implementation with the one in the text in our weekly conferences.</li>
+<li>Test your code with many test cases confirming that the AVL algorithm is indeed working correctly.</li>
+<li>You will want to ask questions to clarify the requirements of this project.</li>
+<li>You will want many test cases to make sure your program is behaving correctly.</li>
+<li>I strongly suggest using a Spiral Development approach - this is a rather long program with lots of pieces.</li>
+</ul>
+<h3 id="class-diagram_3">Class Diagram</h3>
+<p><img alt="ClassDiagram(BinarySearchTreeAVL).png" src="../assets/ClassDiagram%28BinarySearchTreeAVL%29.png" />  </p>
+<h3 id="github-repository_3">GitHub Repository</h3>
+<p><a href="https://github.com/yujishimojo/CMSC350_BinarySearchTreeAVL">https://github.com/yujishimojo/CMSC350_BinarySearchTreeAVL</a>  </p>
+<ul>
+<li>BinarySearchTreeAVL.java</li>
+</ul>
+<h3 id="test-case_2">Test Case</h3>
+<p><a href="../assets/TestCase%28BinarySearchTreeAVL%29.pdf">TestCase(BinarySearchTreeAVL).pdf</a></p>
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+        </div>
+        
+          <a href="#" class="md-top md-icon" data-md-component="top" hidden>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12Z"/></svg>
+            Back to top
+          </a>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+    <nav class="md-footer__inner md-grid" aria-label="Footer" >
+      
+        
+        <a href="../cmsc335-object-oriented-and-concurrent-programming/" class="md-footer__link md-footer__link--prev" aria-label="Previous: CMSC335 - Object-Oriented and Concurrent Programming" rel="prev">
+          <div class="md-footer__button md-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+          </div>
+          <div class="md-footer__title">
+            <div class="md-ellipsis">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              CMSC335 - Object-Oriented and Concurrent Programming
+            </div>
+          </div>
+        </a>
+      
+      
+        
+        <a href="../mrkt310-marketing-principles/" class="md-footer__link md-footer__link--next" aria-label="Next: MRKT310 - Marketing Principles" rel="next">
+          <div class="md-footer__title">
+            <div class="md-ellipsis">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              MRKT310 - Marketing Principles
+            </div>
+          </div>
+          <div class="md-footer__button md-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11H4Z"/></svg>
+          </div>
+        </a>
+      
+    </nav>
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    <script id="__config" type="application/json">{"base": "..", "features": ["navigation.expand", "navigation.top"], "search": "../assets/javascripts/workers/search.16e2a7d4.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.config.lang": "en", "search.config.pipeline": "trimmer, stopWordFilter", "search.config.separator": "[\\s\\-]+", "search.placeholder": "Search", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version.title": "Select version"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.5a2dcb6a.min.js"></script>
+      
+    
+    
+  </body>
+</html>

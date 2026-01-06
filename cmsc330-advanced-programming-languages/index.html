@@ -1,0 +1,2321 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-8.5.10">
+    
+    
+      
+        <title>CMSC330 - Advanced Programming Languages - UMUC Learning Archive</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.975780f9.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.2505c338.min.css">
+        
+      
+      
+
+    
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="None" data-md-color-accent="None">
+  
+    
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#cmsc330-advanced-programming-languages" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="UMUC Learning Archive" class="md-header__button md-logo" aria-label="UMUC Learning Archive" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            UMUC Learning Archive
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              CMSC330 - Advanced Programming Languages
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="UMUC Learning Archive" class="md-nav__button md-logo" aria-label="UMUC Learning Archive" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    UMUC Learning Archive
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        Course List
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cmsc335-object-oriented-and-concurrent-programming/" class="md-nav__link">
+        CMSC335 - Object-Oriented and Concurrent Programming
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cmsc350-data-structures-and-analysis/" class="md-nav__link">
+        CMSC350 - Data Structures and Analysis
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mrkt310-marketing-principles/" class="md-nav__link">
+        MRKT310 - Marketing Principles
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cmsc405-computer-graphics/" class="md-nav__link">
+        CMSC405 - Computer Graphics
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cmsc325-game-design-and-development/" class="md-nav__link">
+        CMSC325 - Game Design and Development
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bmgt317-decision-making/" class="md-nav__link">
+        BMGT317 - Decision Making
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+    
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          CMSC330 - Advanced Programming Languages
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        CMSC330 - Advanced Programming Languages
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#week1-discussion" class="md-nav__link">
+    Week1 Discussion
+  </a>
+  
+    <nav class="md-nav" aria-label="Week1 Discussion">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week1-homework1-6-points" class="md-nav__link">
+    Week1 Homework1 (6 points)
+  </a>
+  
+    <nav class="md-nav" aria-label="Week1 Homework1 (6 points)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_1" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_1" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week2-writing-recursive-descent-parsing-methods" class="md-nav__link">
+    Week2 Writing Recursive Descent Parsing Methods
+  </a>
+  
+    <nav class="md-nav" aria-label="Week2 Writing Recursive Descent Parsing Methods">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_2" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_2" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week2-grammar-restrictions-for-recursive-descent-parsers" class="md-nav__link">
+    Week2 Grammar Restrictions for Recursive Descent Parsers
+  </a>
+  
+    <nav class="md-nav" aria-label="Week2 Grammar Restrictions for Recursive Descent Parsers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_3" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_3" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week2-homework2-6-points" class="md-nav__link">
+    Week2 Homework2 (6 points)
+  </a>
+  
+    <nav class="md-nav" aria-label="Week2 Homework2 (6 points)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_4" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_4" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week3-examining-the-scope-rules-of-java" class="md-nav__link">
+    Week3 Examining the Scope Rules of Java
+  </a>
+  
+    <nav class="md-nav" aria-label="Week3 Examining the Scope Rules of Java">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_5" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_5" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week3-pointers-references-and-object-allocation-strategies" class="md-nav__link">
+    Week3 Pointers, References, and Object Allocation Strategies
+  </a>
+  
+    <nav class="md-nav" aria-label="Week3 Pointers, References, and Object Allocation Strategies">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_6" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_6" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week3-homework3-6-points" class="md-nav__link">
+    Week3 Homework3 (6 points)
+  </a>
+  
+    <nav class="md-nav" aria-label="Week3 Homework3 (6 points)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_7" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_7" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week4-operand-evaluation-order" class="md-nav__link">
+    Week4 Operand Evaluation Order
+  </a>
+  
+    <nav class="md-nav" aria-label="Week4 Operand Evaluation Order">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_8" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week4-should-indentation-have-semantic-significance" class="md-nav__link">
+    Week4 Should Indentation Have Semantic Significance?
+  </a>
+  
+    <nav class="md-nav" aria-label="Week4 Should Indentation Have Semantic Significance?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_9" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week4-project1-25-points" class="md-nav__link">
+    Week4 Project1 (25 points)
+  </a>
+  
+    <nav class="md-nav" aria-label="Week4 Project1 (25 points)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_10" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_8" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#github-repository" class="md-nav__link">
+    GitHub Repository
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week5-parameter-passing" class="md-nav__link">
+    Week5 Parameter Passing
+  </a>
+  
+    <nav class="md-nav" aria-label="Week5 Parameter Passing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_11" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_9" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week5-nested-subprograms-vs-nested-blocks" class="md-nav__link">
+    Week5 Nested Subprograms vs. Nested Blocks
+  </a>
+  
+    <nav class="md-nav" aria-label="Week5 Nested Subprograms vs. Nested Blocks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_12" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_10" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week5-homework4-6-points" class="md-nav__link">
+    Week5 Homework4 (6 points)
+  </a>
+  
+    <nav class="md-nav" aria-label="Week5 Homework4 (6 points)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_13" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_11" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week6-separating-the-specification-and-implementation" class="md-nav__link">
+    Week6 Separating the Specification and Implementation
+  </a>
+  
+    <nav class="md-nav" aria-label="Week6 Separating the Specification and Implementation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_14" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_12" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week6-type-parameterization" class="md-nav__link">
+    Week6 Type Parameterization
+  </a>
+  
+    <nav class="md-nav" aria-label="Week6 Type Parameterization">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_15" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_13" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week6-homework5-6-points" class="md-nav__link">
+    Week6 Homework5 (6 points)
+  </a>
+  
+    <nav class="md-nav" aria-label="Week6 Homework5 (6 points)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_16" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_14" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week7-homework6-6-points" class="md-nav__link">
+    Week7 Homework6 (6 points)
+  </a>
+  
+    <nav class="md-nav" aria-label="Week7 Homework6 (6 points)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#answer_15" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week8-project2-25-points" class="md-nav__link">
+    Week8 Project2 (25 points)
+  </a>
+  
+    <nav class="md-nav" aria-label="Week8 Project2 (25 points)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_17" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#github-repository_1" class="md-nav__link">
+    GitHub Repository
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-case" class="md-nav__link">
+    Test Case
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#flash-videos" class="md-nav__link">
+    Flash Videos
+  </a>
+  
+    <nav class="md-nav" aria-label="Flash Videos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#week1-videos" class="md-nav__link">
+    Week1 Videos
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#week2-videos" class="md-nav__link">
+    Week2 Videos
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#week3-videos" class="md-nav__link">
+    Week3 Videos
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#week4-videos" class="md-nav__link">
+    Week4 Videos
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#week5-videos" class="md-nav__link">
+    Week5 Videos
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#week6-videos" class="md-nav__link">
+    Week6 Videos
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#week7-videos" class="md-nav__link">
+    Week7 Videos
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#week8-videos" class="md-nav__link">
+    Week8 Videos
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../acct220-principles-of-accounting-i/" class="md-nav__link">
+        ACCT220 - Principles of Accounting I
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../econ103-economics-in-the-information-age/" class="md-nav__link">
+        ECON103 - Economics in the Information Age
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hist364-emergence-of-modern-america-1900-to-1945/" class="md-nav__link">
+        HIST364 - Emergence of Modern America 1900 to 1945
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cmsc412-operating-systems/" class="md-nav__link">
+        CMSC412 - Operating Systems
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cmis330-software-engineering-principles-and-techniques/" class="md-nav__link">
+        CMIS330 - Software Engineering Principles and Techniques
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../libs150-information-literacy-and-research-methods/" class="md-nav__link">
+        LIBS150 - Information Literacy and Research Methods
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cmsc430-theory-of-language-translation/" class="md-nav__link">
+        CMSC430 - Theory of Language Translation
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cmis320-relational-database-concepts-and-applications/" class="md-nav__link">
+        CMIS320 - Relational Database Concepts and Applications
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cmis435-computer-networking/" class="md-nav__link">
+        CMIS435 - Computer Networking
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wrtg393-advanced-technical-writing/" class="md-nav__link">
+        WRTG393 - Advanced Technical Writing
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cmsc495-current-trends-and-projects-in-computer-science/" class="md-nav__link">
+        CMSC495 - Current Trends and Projects in Computer Science
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#week1-discussion" class="md-nav__link">
+    Week1 Discussion
+  </a>
+  
+    <nav class="md-nav" aria-label="Week1 Discussion">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week1-homework1-6-points" class="md-nav__link">
+    Week1 Homework1 (6 points)
+  </a>
+  
+    <nav class="md-nav" aria-label="Week1 Homework1 (6 points)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_1" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_1" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week2-writing-recursive-descent-parsing-methods" class="md-nav__link">
+    Week2 Writing Recursive Descent Parsing Methods
+  </a>
+  
+    <nav class="md-nav" aria-label="Week2 Writing Recursive Descent Parsing Methods">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_2" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_2" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week2-grammar-restrictions-for-recursive-descent-parsers" class="md-nav__link">
+    Week2 Grammar Restrictions for Recursive Descent Parsers
+  </a>
+  
+    <nav class="md-nav" aria-label="Week2 Grammar Restrictions for Recursive Descent Parsers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_3" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_3" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week2-homework2-6-points" class="md-nav__link">
+    Week2 Homework2 (6 points)
+  </a>
+  
+    <nav class="md-nav" aria-label="Week2 Homework2 (6 points)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_4" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_4" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week3-examining-the-scope-rules-of-java" class="md-nav__link">
+    Week3 Examining the Scope Rules of Java
+  </a>
+  
+    <nav class="md-nav" aria-label="Week3 Examining the Scope Rules of Java">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_5" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_5" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week3-pointers-references-and-object-allocation-strategies" class="md-nav__link">
+    Week3 Pointers, References, and Object Allocation Strategies
+  </a>
+  
+    <nav class="md-nav" aria-label="Week3 Pointers, References, and Object Allocation Strategies">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_6" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_6" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week3-homework3-6-points" class="md-nav__link">
+    Week3 Homework3 (6 points)
+  </a>
+  
+    <nav class="md-nav" aria-label="Week3 Homework3 (6 points)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_7" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_7" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week4-operand-evaluation-order" class="md-nav__link">
+    Week4 Operand Evaluation Order
+  </a>
+  
+    <nav class="md-nav" aria-label="Week4 Operand Evaluation Order">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_8" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week4-should-indentation-have-semantic-significance" class="md-nav__link">
+    Week4 Should Indentation Have Semantic Significance?
+  </a>
+  
+    <nav class="md-nav" aria-label="Week4 Should Indentation Have Semantic Significance?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_9" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week4-project1-25-points" class="md-nav__link">
+    Week4 Project1 (25 points)
+  </a>
+  
+    <nav class="md-nav" aria-label="Week4 Project1 (25 points)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_10" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_8" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#github-repository" class="md-nav__link">
+    GitHub Repository
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week5-parameter-passing" class="md-nav__link">
+    Week5 Parameter Passing
+  </a>
+  
+    <nav class="md-nav" aria-label="Week5 Parameter Passing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_11" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_9" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week5-nested-subprograms-vs-nested-blocks" class="md-nav__link">
+    Week5 Nested Subprograms vs. Nested Blocks
+  </a>
+  
+    <nav class="md-nav" aria-label="Week5 Nested Subprograms vs. Nested Blocks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_12" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_10" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week5-homework4-6-points" class="md-nav__link">
+    Week5 Homework4 (6 points)
+  </a>
+  
+    <nav class="md-nav" aria-label="Week5 Homework4 (6 points)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_13" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_11" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week6-separating-the-specification-and-implementation" class="md-nav__link">
+    Week6 Separating the Specification and Implementation
+  </a>
+  
+    <nav class="md-nav" aria-label="Week6 Separating the Specification and Implementation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_14" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_12" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week6-type-parameterization" class="md-nav__link">
+    Week6 Type Parameterization
+  </a>
+  
+    <nav class="md-nav" aria-label="Week6 Type Parameterization">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_15" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_13" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week6-homework5-6-points" class="md-nav__link">
+    Week6 Homework5 (6 points)
+  </a>
+  
+    <nav class="md-nav" aria-label="Week6 Homework5 (6 points)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_16" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_14" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week7-homework6-6-points" class="md-nav__link">
+    Week7 Homework6 (6 points)
+  </a>
+  
+    <nav class="md-nav" aria-label="Week7 Homework6 (6 points)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#answer_15" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week8-project2-25-points" class="md-nav__link">
+    Week8 Project2 (25 points)
+  </a>
+  
+    <nav class="md-nav" aria-label="Week8 Project2 (25 points)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_17" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#github-repository_1" class="md-nav__link">
+    GitHub Repository
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-case" class="md-nav__link">
+    Test Case
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#flash-videos" class="md-nav__link">
+    Flash Videos
+  </a>
+  
+    <nav class="md-nav" aria-label="Flash Videos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#week1-videos" class="md-nav__link">
+    Week1 Videos
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#week2-videos" class="md-nav__link">
+    Week2 Videos
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#week3-videos" class="md-nav__link">
+    Week3 Videos
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#week4-videos" class="md-nav__link">
+    Week4 Videos
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#week5-videos" class="md-nav__link">
+    Week5 Videos
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#week6-videos" class="md-nav__link">
+    Week6 Videos
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#week7-videos" class="md-nav__link">
+    Week7 Videos
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#week8-videos" class="md-nav__link">
+    Week8 Videos
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+<h1 id="cmsc330-advanced-programming-languages">CMSC330 - Advanced Programming Languages</h1>
+<h2 id="week1-discussion">Week1 Discussion</h2>
+<h3 id="question">Question</h3>
+<p>What programming languages have you used?  What is your favorite?  </p>
+<p>How familiar are you with attribute grammars, syntax analyzers, and semantic descriptions of programming languages?  </p>
+<p>Describe with specific examples, how an attribute grammar can be used to describe the structure of a programming language.  </p>
+<p>Describe the function of a lexical analyzer vs. a syntax analyzer and some of the different parsing algorithms available to implement a syntax analyzer.   </p>
+<h3 id="answer">Answer</h3>
+<p><strong>What programming languages have you used?  What is your favorite?</strong>  </p>
+<p>I have learned C, C++, Java, and CASL II in schools. In my job, I have used PHP, Ruby, and SQL.  </p>
+<p>Among them, my favorite language is Java because it has many of object-oriented features, doesn't depend on OS, and behaves the same way on all platforms.  </p>
+<p><strong>How familiar are you with attribute grammars, syntax analyzers, and semantic descriptions of programming languages?</strong>  </p>
+<p>Honestly, I haven't heard these terms before. If I took a Compiler Construction class in previous school, I would be more familiar with them.  </p>
+<p><strong>Describe with specific examples, how an attribute grammar can be used to describe the structure of a programming language.</strong>  </p>
+<p>An attribute grammer is used for giving semantics to context-free grammars by adding attributes to nonterminal symbols of the grammars. It checks the correctness of the static semantics rules of a program.  </p>
+<p>An example is shown in Sebesta (2012) Chapter 3 Example 3.6 as follows.  </p>
+<div class="highlight"><pre><span></span><code>Derivation:
+    1. &lt;assign&gt; -&gt; &lt;var&gt; = &lt;expr&gt;
+    2.          -&gt; A = &lt;expr&gt;
+    3.          -&gt; A = &lt;var&gt;[2] + &lt;var&gt;[3]
+    4.          -&gt; A = A + B
+
+Evaluation of attributes:
+    1. &lt;var&gt;.actual_type &lt;- look-up(A)
+    2. &lt;expr&gt;.expected_type &lt;- &lt;var&gt;.actual_type
+    3. &lt;var&gt;[2].actual_type &lt;- look-up(A)
+       &lt;var&gt;[3].actual_type &lt;- look-up(B)
+    4. &lt;expr&gt;.actual_type &lt;- either int or real
+    5. &lt;expr&gt;.expected_type == &lt;expr&gt;.actual_type is either TRUE or FALSE
+
+Attributes:
+    1. &lt;var&gt;.actual_type = real_type
+    2. &lt;expr&gt;.expected_type = real_type
+    3. &lt;var&gt;[2].actual_type = real_type
+       &lt;var&gt;[3].actual_type = int_type
+    4. &lt;expr&gt;.actual_type = real_type
+</code></pre></div>
+<p><strong>Describe the function of a lexical analyzer vs. a syntax analyzer and some of the different parsing algorithms available to implement a syntax analyzer.</strong>  </p>
+<p>A lexical analyser is a morphological alanyser which extracts each token from sentences. A word or a number can be expressed by a regular expression.   </p>
+<p>A syntax analyzer, or a parser is a program which inputs a sentence according to the grammar of the sentence and translated the sentence in to the parse tree, or the derivation tree. Some parsers output the intermediate expression of the program or execute the program directry whithout outputing the parse tree.  </p>
+<h2 id="week1-homework1-6-points">Week1 Homework1 (6 points)</h2>
+<h3 id="question_1">Question</h3>
+<p>(Adapted from Sebasta (2012) Chapter 3 Problem 7)  </p>
+<p>Using the grammar in text Example 3.4 (with terminals X, Y, and Y vs. A, B, and C), show a leftmost derivation and a parse tree for the following statement:  </p>
+<p>X = (X * Y) + ((X + Y) * Z)  </p>
+<h3 id="answer_1">Answer</h3>
+<p><a href="../assets/CMSC330_Homework1.pdf">CMSC330_Homework1.pdf</a>  </p>
+<h2 id="week2-writing-recursive-descent-parsing-methods">Week2 Writing Recursive Descent Parsing Methods</h2>
+<h3 id="question_2">Question</h3>
+<p>Choose one of the following productions and write a Java method that will parse that production.  </p>
+<div class="highlight"><pre><span></span><code>&lt;program&gt; -&gt;
+   &lt;statement_list&gt;.
+
+&lt;statement_list&gt; -&gt;
+   &lt;statement&gt; |
+   &lt;statement&gt; ; &lt;statement_list&gt;
+
+&lt;statement&gt; -&gt;
+   &lt;assignment_statement&gt; |
+   &lt;write_statement&gt; |
+   &lt;read_statement&gt; |
+   &lt;if_statement&gt; |
+   &lt;while_statement&gt;
+
+&lt;assignment_statement&gt; -&gt;
+   ASSIGN VARIABLE TO &lt;expression&gt;
+
+&lt;write_statement&gt; -&gt;
+   WRITE &lt;expression&gt;
+
+&lt;read_statement&gt; -&gt;
+   READ VARIABLE
+
+&lt;if_statement&gt; -&gt;
+   IF &lt;expression&gt; THEN &lt;statement_list&gt; [ELSE &lt;statement_list&gt;]
+
+&lt;while_statement&gt; -&gt;
+   WHILE &lt;expression&gt; DO &lt;statement_list&gt;
+
+&lt;expression&gt; -&gt;
+   VARIABLE |
+   LITERAL
+</code></pre></div>
+<p>Use the examples in section V-B of Module 1 as a guide.   </p>
+<h3 id="answer_2">Answer</h3>
+<div class="highlight"><pre><span></span><code>&lt;assignment_statement&gt; -&gt;
+   ASSIGN VARIABLE TO &lt;expression&gt;
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>boolean assignmentStatement() {
+   if (token == ASSIGN) {
+      token = getNextToken();
+      if (token == VARIABLE) {
+         token == getNextToken();
+         if (token == TO) {
+         token == getNextToken();
+            if (expression()) {
+            return true;
+            }
+         }
+      }
+   }
+   return false;
+}
+</code></pre></div>
+<h2 id="week2-grammar-restrictions-for-recursive-descent-parsers">Week2 Grammar Restrictions for Recursive Descent Parsers</h2>
+<h3 id="question_3">Question</h3>
+<p>There are two restrictions on the type of grammars that can be used with a recursive descent parser. The first is that the grammar cannot have any left recursive productions. Give an example of a left recursive production and explain why such productions would be a problem.  </p>
+<p>The second restriction is that the grammar must not require more than one token look ahead. Give an example of a production that does not have this property. Explain why this restriction is necessary for recursive descent parsing.   </p>
+<h3 id="answer_3">Answer</h3>
+<p><strong>The first is that the grammar cannot have any left recursive productions. Give an example of a left recursive production and explain why such productions would be a problem.</strong>  </p>
+<p>A recursive descent parser is a kind of top-down parser. LL parsing is used for it, which parses the input from left to right, and uses a leftmost derivation. The parser cannot parse a grammar that contains left recursion because the grammar will go into an infinite loop.  </p>
+<p>For example, a simple LL(1) parser written  in C is as follows.  </p>
+<div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="nf">term</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">d</span><span class="p">;</span>
+<span class="w">    </span><span class="n">token</span><span class="p">();</span><span class="w">                 </span><span class="cm">/* look ahead a token */</span>
+<span class="w">    </span><span class="k">switch</span><span class="p">(</span><span class="n">last_token</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="sc">&#39;0&#39;</span><span class="p">:</span><span class="w">                </span><span class="cm">/* if last token is a number */</span>
+<span class="w">        </span><span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">value</span><span class="p">;</span><span class="w">           </span><span class="cm">/* put the number to d */</span>
+<span class="w">        </span><span class="n">token</span><span class="p">();</span><span class="w">             </span><span class="cm">/* look ahead a token */</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">d</span><span class="p">;</span><span class="w">            </span><span class="cm">/* return d */</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>By using term() above, a multiplying function is as below.  </p>
+<div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="nf">mexpr</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">d</span><span class="p">;</span>
+<span class="w">    </span><span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">term</span><span class="p">();</span><span class="w">             </span><span class="cm">/* calculate term */</span>
+<span class="w">    </span><span class="k">switch</span><span class="p">(</span><span class="n">last_token</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">    </span><span class="cm">/* if last token */</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="sc">&#39;*&#39;</span><span class="p">:</span><span class="w">               </span><span class="cm">/* is &#39;*&#39; */</span>
+<span class="w">        </span><span class="n">d</span><span class="w"> </span><span class="o">*=</span><span class="w"> </span><span class="n">mexpr</span><span class="p">();</span><span class="w">       </span><span class="cm">/* recurse mexpr() and the result multiply d */</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">d</span><span class="p">;</span><span class="w">           </span><span class="cm">/* return d */</span>
+
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>The grammar above can be expressed as "<mexpr> -&gt; term * mexpr" in CFG; however, in case of "<mexpr> -&gt; mexpr * term", the grammar will go into an infinite loop as following the function.  </p>
+<div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="nf">mexpr</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">d</span><span class="p">;</span><span class="w">                 </span>
+<span class="w">    </span><span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mexpr</span><span class="p">();</span><span class="w">            </span><span class="cm">/* calculate mexpr. This is a problem. */</span>
+<span class="w">    </span><span class="k">switch</span><span class="p">(</span><span class="n">last_token</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">    </span><span class="cm">/* if last token */</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="sc">&#39;*&#39;</span><span class="p">:</span><span class="w">               </span><span class="cm">/* is &#39;*&#39; */</span>
+<span class="w">        </span><span class="n">d</span><span class="w"> </span><span class="o">*=</span><span class="w"> </span><span class="n">term</span><span class="p">();</span><span class="w">        </span><span class="cm">/* recurse mexpr() and the result multiply d */</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">d</span><span class="p">;</span><span class="w">           </span><span class="cm">/* return d */</span>
+
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>The second restriction is that the grammar must not require more than one token look ahead. Give an example of a production that does not have this property. Explain why this restriction is necessary for recursive descent parsing.</strong>  </p>
+<p>The grammar requires only one token look ahead to prevent from backtracking that lowers execution efficiency. You can avoid backtracking by changing expression (a) to (b) as follows.  </p>
+<p>(a)<br />
+<div class="highlight"><pre><span></span><code>-&gt; if exp then state |
+                  if exp then state else state
+</code></pre></div></p>
+<p>(b)<br />
+<div class="highlight"><pre><span></span><code>-&gt; if exp then state SD
+-&gt; else state | ε
+</code></pre></div></p>
+<p>LL(k) parsing (for k &gt; 1) which requires two or more tokens look ahead, but the method is impractical because of inefficiency.  </p>
+<h2 id="week2-homework2-6-points">Week2 Homework2 (6 points)</h2>
+<h3 id="question_4">Question</h3>
+<p>(Adapted from Sebasta (2012) Chapter 4 Problem 7)  </p>
+<p>Show a complete parse, including the parse stack contents, input string, and action for the string id + (id * id), using the grammar and parse table in text Section 4.5.3.  </p>
+<h3 id="answer_4">Answer</h3>
+<p><a href="../assets/CMSC330_Homework2.pdf">CMSC330_Homework2.pdf</a>  </p>
+<h2 id="week3-examining-the-scope-rules-of-java">Week3 Examining the Scope Rules of Java</h2>
+<h3 id="question_5">Question</h3>
+<p>The scope rules of modern programming languages are rooted in rules developed by the earliest block structured languages like Algol. Adding object orientation to languages adds one more layer of complexity to this issue.  </p>
+<p>Let's consider Java, a language with which everyone should be familiar, and explore its scope rules. One aspect of the scope rules of any language is when data or methods can have the same name. Give examples in Java to illustrate a case where declaring two local variables with the same name in same method is permitted and one where it is prohibited. Are the rules governing redeclaration of local names the same as those governing redeclaring local names that rename class-level names?  </p>
+<p>One consequence of scope rules in most languages is that forward references (referring to names before they are declared) are prohibited. Are such forward references always prohibited within a single Java class? Are forward references of local names always prohibited within a single method? If not, provide an example that demonstrates your claim.   </p>
+<h3 id="answer_5">Answer</h3>
+<p>Here is my code.  </p>
+<div class="highlight"><pre><span></span><code><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">ScopeRulesTest</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">ScopeRulesTest</span><span class="w"> </span><span class="n">scopeRulesTest</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ScopeRulesTest</span><span class="p">();</span>
+<span class="w">        </span><span class="n">scopeRulesTest</span><span class="p">.</span><span class="na">legalSameNameVariables</span><span class="p">(</span><span class="kc">false</span><span class="p">);</span>
+<span class="w">        </span><span class="n">scopeRulesTest</span><span class="p">.</span><span class="na">legalForwardReferences</span><span class="p">();</span>
+<span class="w">        </span><span class="n">scopeRulesTest</span><span class="p">.</span><span class="na">illegalForwardReferences</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="cm">/** Two local variables with same name exit in same method. **/</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">legalSameNameVariables</span><span class="p">(</span><span class="kt">boolean</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">boolean</span><span class="w"> </span><span class="n">isTrue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">isTrue</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="c1">// Adds 1 to local variable x.</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">&quot;x is &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">x</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="c1">// Adds 0 to local variable x.</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">&quot;x is &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">x</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="cm">/** Forward references are not always illegal. **/</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">legalForwardReferences</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">y</span><span class="p">;</span><span class="w"> </span><span class="c1">// Adds global variable y to local variable x.</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">&quot;x is &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">x</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="c1">// Defines static global variable y.</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">illegalForwardReferences</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="p">;</span><span class="w"> </span><span class="c1">// x is unresolved. You get a compile error.</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">&quot;y is &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">y</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="week3-pointers-references-and-object-allocation-strategies">Week3 Pointers, References, and Object Allocation Strategies</h2>
+<h3 id="question_6">Question</h3>
+<p>The trend in newer languages is to replace explicit pointers with implicit references. Which languages take this approach? Take a position on whether is this is a good language design strategy or not. Support your argument with an explanation that discusses the advantages and possible limitations of the alternate approaches.  </p>
+<p>Another related issue is whether the language allows objects to be allocated on the stack or only on the heap. Among C++, Ada, Java and C#, which languages give the programmer the freedom to choose? Is allowing the programmer this freedom a good language design strategy or not? Take a position and defend it.   </p>
+<h3 id="answer_6">Answer</h3>
+<p><strong>The trend in newer languages is to replace explicit pointers with implicit references. Which languages take this approach? Take a position on whether is this is a good language design strategy or not. Support your argument with an explanation that discusses the advantages and possible limitations of the alternate approaches.</strong>  </p>
+<p>C/C++ and Ada can have pointer variables, which are called access types in Ada. Actually, by using pointers, programmers can pursue high execution efficiency and fast performance. Therefore, explicit pointers are very powerful especially for embedded system development and game programming, which programmers have to develop with limited resources or keep high frame rates. However, it is very difficult for many programmers especially for beginners to understand the concept of pointers. In addition, it can increase the risk of generating bugs and security holes such as buffer overflows.  </p>
+<p>On the other hand, Java, for example, doesn't have pointer types because Java VM completely manages memory allocation instead.  </p>
+<p>From a perspective of program readability, I think that all programmers does not necessarily need pointers except for some people.  </p>
+<p><strong>Another related issue is whether the language allows objects to be allocated on the stack or only on the heap. Among C++, Ada, Java and C#, which languages give the programmer the freedom to choose? Is allowing the programmer this freedom a good language design strategy or not? Take a position and defend it.</strong>  </p>
+<p>Java and C# support garbage collection, which automatically frees dynamically allocated memory on the heap. When you create a instance of an object by using new operator, memory is automatically allocated on the heap.  </p>
+<p>On the other hand, C++ and Ada don't support garbage collection. Actually, in C++, you can use new operator, but you explicitly have to free memory by using delete operator which calls destructor.  </p>
+<p>Garbage collection is very convenient and it allows programmers to develop with little awareness of memory management; however, if you create and destroy instances repeatedly, execution efficiency might decrease due to overheads. Also, there are risks of memory fragmentation and memory leak on the heap.  </p>
+<p>Therefore, using both stack and heap flexibly is important.  </p>
+<p>In C++ and C#, you can make structures by using struct operator and make them behave like class. One big difference between the structure and the class is that when you create a structure, memory is allocated on the stack.  </p>
+<p>In conclusion, from a perspective of freedom to choose, I think C++ is the best because you can free memory yourself and store object data itself on the stack if needed.  </p>
+<h2 id="week3-homework3-6-points">Week3 Homework3 (6 points)</h2>
+<h3 id="question_7">Question</h3>
+<p>1. Scope and lifetime are distinct yet related issues in programming languages. Languages can sometimes make design decisions that cause a conflict between the scope and the lifetime of variables. Java's decision to allow classes to be defined inside a method illustrates this conflict. Consider the following example:  </p>
+<div class="highlight"><pre><span></span><code><span class="kd">class</span> <span class="nc">AnonymousInnerClassInMethod</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">local</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+
+<span class="w">        </span><span class="n">Comparable</span><span class="w"> </span><span class="n">compare</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Comparable</span><span class="w"> </span><span class="p">()</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">            </span><span class="kd">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">compareTo</span><span class="p">(</span><span class="n">Object</span><span class="w"> </span><span class="n">value</span><span class="p">)</span>
+<span class="w">                </span><span class="p">{</span>
+<span class="w">                    </span><span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="n">Integer</span><span class="p">)</span><span class="n">value</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">local</span><span class="p">;</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">};</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">compare</span><span class="p">.</span><span class="na">compareTo</span><span class="p">(</span><span class="mi">5</span><span class="p">));</span><span class="w"> </span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Why does this code fail to compile? What could it be modified so it would compile? Explain the reason behind this failure in terms of scope and lifetime.  </p>
+<p>2. C++ allows pointers to stack-dynamic variables. Consider the following C++ function:  </p>
+<div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="nf">twice</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="n">y</span><span class="p">;</span>
+<span class="w">    </span><span class="o">*</span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="o">*</span><span class="n">y</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Will the above function compile in C++? Is it correct? If not, under what circumstances will it fail and how should it be corrected? Consider one other language that has pointers. Does that language have the same problem? Explain.  </p>
+<h3 id="answer_7">Answer</h3>
+<p><a href="../assets/CMSC330_Homework3.pdf">CMSC330_Homework3.pdf</a>  </p>
+<h2 id="week4-operand-evaluation-order">Week4 Operand Evaluation Order</h2>
+<h3 id="question_8">Question</h3>
+<p>Although Java has the rule that the left operand of every binary operator is evaluated before the right operand, most languages give the compiler the freedom to choose which operand is evaluated first. When expressions have side effects, the value of the expression can be different depending upon which order is used. Give an example in C++ of an expression whose value depends upon the evaluation order. Show the orders that produce different values and the values they produce. Explain what side effect is the expression contains.  </p>
+<h2 id="week4-should-indentation-have-semantic-significance">Week4 Should Indentation Have Semantic Significance?</h2>
+<h3 id="question_9">Question</h3>
+<p>Most modern programming languages are free format. Aside from acting as token separators, whitespace, which includes spaces, tabs and new lines, has no effect on the meaning of the program. Python is an exception. In Python, the way a program is indented affects its meaning. Do some investigating and report how the formatting of a Python program affects its meaning. Take a position as to whether Python's approach is a good language design or not. Support your position by illustrating the potential problems with the other approach.  </p>
+<h2 id="week4-project1-25-points">Week4 Project1 (25 points)</h2>
+<h3 id="question_10">Question</h3>
+<p>The first programming project involves completing a program that parse, using recursive descent, a GUI definition language defined in an input file and generates the GUI that it defines. The grammar for this language is defined below:  </p>
+<div class="highlight"><pre><span></span><code>gui ::=
+    Window STRING &#39;(&#39; NUMBER &#39;,&#39; NUMBER &#39;)&#39; layout widgets End &#39;.&#39;
+
+layout ::=
+    Layout layout_type &#39;:&#39;
+
+layout_type ::=
+    Flow |
+    Grid &#39;(&#39; NUMBER &#39;,&#39; NUMBER [&#39;,&#39; NUMBER &#39;,&#39; NUMBER] &#39;)&#39;
+
+widgets ::=
+    widget widgets |
+    widget
+
+widget ::=
+    Button STRING &#39;;&#39; |
+    Group radio_buttons End &#39;;&#39; |
+    Label STRING &#39;;&#39; |
+    Panel layout widgets End &#39;;&#39; |
+    Textfield NUMBER &#39;;&#39;
+
+radio_buttons ::=
+    radio_button radio_buttons |
+    radio_button
+
+radio_button ::=
+    Radio STRING &#39;;&#39;
+</code></pre></div>
+<p>In the above grammar, the red symbols are nonterminals, the blue symbols are tokens and the black punctuation symbols are BNF metasymbols. Among the tokens those in title case are keywords. The character literals are punctuation tokens.  </p>
+<p>Below is an explanation of the meaning of some of the symbols in the above productions that should help you understand the actions that are to be performed when each of the productions is parsed:  </p>
+<ul>
+<li>In the window production the string is name that is to appear in the top border of the window and the two numbers are the width and height of the window</li>
+<li>In the production for layout_type that define the grid layout, the first two numbers represent the number of rows and columns, and the optional next two the horizontal and vertical gaps</li>
+<li>In the production for widget that defines a button, the string is the name of the button</li>
+<li>In the production for widget that defines a label, the string is text that is to be placed in the label</li>
+<li>In the production for widget that defines a text field, the number is the width of the text field</li>
+<li>In the production for radio_button, the string is the label of the button</li>
+</ul>
+<p>You parser should properly handle the fact that panels can be nested in other panels. Recursive productions must be implemented using recursion. Syntactically incorrect input files should detect and report the first error.  </p>
+<p>Below is an example of an input file:  </p>
+<div class="highlight"><pre><span></span><code>Window &quot;Calculator&quot; (200, 200) Layout Flow:
+  TextField 20;
+  Panel Layout Grid(4, 3, 5, 5):
+    Button &quot;7&quot;;
+    Button &quot;8&quot;;
+    Button &quot;9&quot;;
+    Button &quot;4&quot;;
+    Button &quot;5&quot;;
+    Button &quot;6&quot;;
+    Button &quot;1&quot;;
+    Button &quot;2&quot;;
+    Button &quot;3&quot;;
+    Label &quot;&quot;;
+    Button &quot;0&quot;;
+  End;
+End.
+</code></pre></div>
+<p>The above input file should produce the GUI shown below:  </p>
+<h3 id="answer_8">Answer</h3>
+<h3 id="github-repository">GitHub Repository</h3>
+<p><a href="https://github.com/yujishimojo/CMSC330_GUIGenerator">https://github.com/yujishimojo/CMSC330_GUIGenerator</a>  </p>
+<ul>
+<li>InputFileAnalyzer.java</li>
+<li>GUIGenerator.java</li>
+<li>input.txt</li>
+</ul>
+<h2 id="week5-parameter-passing">Week5 Parameter Passing</h2>
+<h3 id="question_11">Question</h3>
+<p>One characteristic of programming languages that varies widely from language to language is how parameters are passed. Among ALGOL, Pascal, Ada, C, C++, Java, and C#, no two languages pass parameters in exactly the same way. Among these languages, choose the one that you believe has adopted the best approach to parameter passing. Defend your decision by outlining the advantages of the approach of the language that you chose and the disadvantages of the approaches taken by other languages.  </p>
+<h3 id="answer_9">Answer</h3>
+<p>I believe Ada is the best approach to parameter passing because it has the highest reliability by defining parameter semantics in, in/out, and out. Languages such as C and C++ which support pointers can be unsafe when passing pointer by value. Java basically adopts passing by value, so it is safe but less flexible. I don't think passing by name adopted in ALGOL is a versatile approach.  </p>
+<h2 id="week5-nested-subprograms-vs-nested-blocks">Week5 Nested Subprograms vs. Nested Blocks</h2>
+<h3 id="question_12">Question</h3>
+<p>All the languages in the C family of languages allow nested expressions, nested statements and nested classes. None allow nested subprograms (functions or methods), but all allow nested blocks. Using examples, illustrate the difference between a nested subprogram and a nested block.  </p>
+<p>What is the rationale for prohibiting nested subprograms? Is it a good language design decision? What languages allow them?   </p>
+<h3 id="answer_10">Answer</h3>
+<p>Scopes of variables in if-statements, loop-statements, and functions in Python is completely identified by its indentation level.  </p>
+<p>This language specification strongly promotes standardization of formating of Python programming to improve efficiency, readability, and code reusability.  </p>
+<p>I don't think all the programming languages should adopt this specification because if the number of lines in a statement is quite big, its readability is not necessarily high.  </p>
+<p>However, I agree with the idea in scripting languages including Python. In many of scripting languages, using MVC Web application frameworks are recommended. Therefore, each class or module can be relatively small, so that programmers easily keep the readability.  </p>
+<h2 id="week5-homework4-6-points">Week5 Homework4 (6 points)</h2>
+<h3 id="question_13">Question</h3>
+<p>1. What is the output of the following Java program? Explain in terms of how parameters are passed in Java.  </p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">java.awt.*</span><span class="p">;</span>
+
+<span class="kd">class</span> <span class="nc">PointParameters</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">        </span><span class="n">Point</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Point</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">),</span><span class="w"> </span><span class="n">q</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Point</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">);</span>
+<span class="w">        </span><span class="n">doubleScale</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">q</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="w"> </span><span class="s">&quot;(x,y) = &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Point</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="o">+</span>
+<span class="w">            </span><span class="s">&quot; p = &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; q = &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">q</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">doubleScale</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="n">Point</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">Point</span><span class="w"> </span><span class="n">q</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">x</span><span class="w"> </span><span class="o">*=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="w">        </span><span class="n">y</span><span class="w"> </span><span class="o">*=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="w">        </span><span class="n">p</span><span class="p">.</span><span class="na">x</span><span class="w"> </span><span class="o">*=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="w">        </span><span class="n">p</span><span class="p">.</span><span class="na">y</span><span class="w"> </span><span class="o">*=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="w">        </span><span class="n">q</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Point</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Suppose a similar program were written in C# in which all the parameters were ref parameters. What would the output of that program be?  </p>
+<p>2. Examine the following C++ program, in which a IntList class is defined that contains an overloaded [] operator. What is the output of this program?  </p>
+<div class="highlight"><pre><span></span><code><span class="err">#</span><span class="n">include</span><span class="w"> </span><span class="o">&lt;</span><span class="n">iostream</span><span class="o">&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="nn">name</span><span class="w">  </span><span class="n">std</span><span class="p">;</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">IntList</span><span class="w"> </span>
+<span class="p">{</span><span class="w"> </span>
+<span class="k">private</span><span class="p">:</span><span class="w"> </span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">list</span><span class="p">[</span><span class="mi">1</span><span class="p">];</span><span class="w"> </span>
+<span class="k">public</span><span class="p">:</span>
+<span class="w">    </span><span class="n">IntList</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="n">list</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;}</span>
+<span class="w">    </span><span class="kt">int</span><span class="o">&amp;</span><span class="w"> </span><span class="k">operator</span><span class="p">[]</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">index</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="k">return</span><span class="w"> </span><span class="n">list</span><span class="p">[</span><span class="n">index</span><span class="p">];}</span><span class="w"> </span>
+<span class="p">};</span><span class="w"> </span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">IntList</span><span class="w"> </span><span class="n">list</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">list</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">endl</span><span class="p">;</span>
+<span class="w">    </span><span class="n">list</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">list</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">endl</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Notice that the overloaded [] operator returns a reference. Change the [] operator to return a value instead and explain what happens in that case. Explain why the ability to return by reference is essential to be able to implement such an operator. Can anything similar be done in Java?  </p>
+<h3 id="answer_11">Answer</h3>
+<p><a href="../assets/CMSC330_Homework4.pdf">CMSC330_Homework4.pdf</a>  </p>
+<h2 id="week6-separating-the-specification-and-implementation">Week6 Separating the Specification and Implementation</h2>
+<h3 id="question_14">Question</h3>
+<p>One important difference between languages that provide syntax to encapsulate the definition of user defined data types is whether the syntax requires the specification details to be separated from the implementation details. Ada requires such a separation. In Ada, the specification information must be placed in the package specification and the implementation details in the package body. Where must the representation details be placed?  </p>
+<p>Compare Ada with both C++ and Java in this regard. Take and defend a position as to whether requiring separation of the specification and representation information for a data type is a good language design decision.   </p>
+<h3 id="answer_12">Answer</h3>
+<h2 id="week6-type-parameterization">Week6 Type Parameterization</h2>
+<h3 id="question_15">Question</h3>
+<p>Implementing type parameterization in Java was a much simpler task than implementing it in a language like C++ and Ada because, in Java, all objects are allocated on the heap. Explain why allocating objects on the stack complicates the implementation of parameterized types.  </p>
+<p>What about C#? Do some investigation and explore whether C# requires that all objects be allocated from the heap and how it approaches type parameterization.   </p>
+<h3 id="answer_13">Answer</h3>
+<h2 id="week6-homework5-6-points">Week6 Homework5 (6 points)</h2>
+<h3 id="question_16">Question</h3>
+<p>1. Consider the following Java definition of a mutable string class.  </p>
+<div class="highlight"><pre><span></span><code><span class="kd">class</span> <span class="nc">MutableString</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kt">char</span><span class="o">[]</span><span class="w"> </span><span class="n">chars</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="kt">char</span><span class="o">[</span><span class="mi">200</span><span class="o">]</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="nf">set</span><span class="p">(</span><span class="kt">char</span><span class="w"> </span><span class="n">aChar</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">index</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">index</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">index</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">chars</span><span class="p">.</span><span class="na">length</span><span class="p">)</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+<span class="w">        </span><span class="n">chars</span><span class="o">[</span><span class="n">index</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">aChar</span><span class="p">;</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">toString</span><span class="p">()</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">;</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">size</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span>
+<span class="w">            </span><span class="n">result</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">chars</span><span class="o">[</span><span class="n">i</span><span class="o">]</span><span class="p">;</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">result</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Suppose this class was rewritten in C++ in two ways, the first with the array that represents the list as a stack-dynamic variable, and then with the list as a heap dynamic variable. Explain when constructors and destructors would be needed. Explain why no constructors or destructors are needed in the Java implementation.  </p>
+<p>2. Consider the following C++ template class.  </p>
+<div class="highlight"><pre><span></span><code><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">length</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Vector</span>
+<span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="n">Vector</span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="n">values</span><span class="p">[</span><span class="n">length</span><span class="p">])</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">length</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span>
+<span class="w">            </span><span class="n">list</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">values</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">friend</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="k">operator</span><span class="o">&lt;</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Vector</span><span class="o">&lt;</span><span class="n">T</span><span class="p">,</span><span class="w"> </span><span class="n">length</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">left</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Vector</span><span class="o">&lt;</span><span class="n">T</span><span class="p">,</span><span class="w"> </span><span class="n">length</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">right</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">bool</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">length</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span>
+<span class="w">            </span><span class="n">result</span><span class="w"> </span><span class="o">&amp;=</span><span class="w"> </span><span class="n">left</span><span class="p">.</span><span class="n">list</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">right</span><span class="p">.</span><span class="n">list</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">result</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="k">private</span><span class="o">:</span>
+<span class="w">    </span><span class="n">T</span><span class="w"> </span><span class="n">list</span><span class="p">[</span><span class="n">length</span><span class="p">];</span>
+<span class="p">};</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">first</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">},</span><span class="w"> </span><span class="n">second</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">};</span><span class="w"> </span>
+<span class="w">    </span><span class="n">Vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="o">&gt;</span><span class="w"> </span><span class="n">vector1</span><span class="p">(</span><span class="n">first</span><span class="p">),</span><span class="w"> </span><span class="n">vector2</span><span class="p">(</span><span class="n">second</span><span class="p">);</span>
+<span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="p">(</span><span class="n">vector1</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">vector2</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">endl</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>The class Vector cannot be instantiated for any arbitrary type. For example, consider the following instantiation for a wrapper integer class.  </p>
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Int</span>
+<span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="n">Int</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="k">this</span><span class="o">-&gt;</span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="p">;}</span>
+<span class="k">private</span><span class="o">:</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Int</span><span class="w"> </span><span class="n">first</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="n">Int</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">Int</span><span class="p">(</span><span class="mi">2</span><span class="p">)},</span><span class="w"> </span><span class="n">second</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="n">Int</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="n">Int</span><span class="p">(</span><span class="mi">3</span><span class="p">)};</span><span class="w"> </span>
+<span class="w">    </span><span class="n">Vector</span><span class="o">&lt;</span><span class="n">Int</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="o">&gt;</span><span class="w"> </span><span class="n">vector1</span><span class="p">(</span><span class="n">first</span><span class="p">),</span><span class="w"> </span><span class="n">vector2</span><span class="p">(</span><span class="n">second</span><span class="p">);</span>
+<span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="p">(</span><span class="n">vector1</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">vector2</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">endl</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Explain why the second implementation fails. What must be added to that class so this program will compile? Suppose this program were written in Java. Explain how Java allows the constraints on a generic type parameter to be specified and how they would be specified in this case  </p>
+<p>Java does have one limitation, however. Although wrapper classes can be used to instantiate generic type parameters, primitive types cannot. Explain why.  </p>
+<h3 id="answer_14">Answer</h3>
+<p><a href="../assets/CMSC330_Homework5.pdf">CMSC330_Homework5.pdf</a>  </p>
+<h2 id="week7-homework6-6-points">Week7 Homework6 (6 points)</h2>
+<h3 id="answer_15">Answer</h3>
+<p><a href="../assets/CMSC330_Homework6.pdf">CMSC330_Homework6.pdf</a>  </p>
+<h2 id="week8-project2-25-points">Week8 Project2 (25 points)</h2>
+<h3 id="question_17">Question</h3>
+<p><a href="../assets/CMSC330_Project2_Specification.pdf">CMSC330_Project2_Specification.pdf</a>  </p>
+<p><a href="../assets/CMSC330_Module3_Case_Study.pdf">CMSC330_Module3_Case_Study.pdf</a>  </p>
+<h3 id="github-repository_1">GitHub Repository</h3>
+<p><a href="https://github.com/yujishimojo/CMSC330_Project2">https://github.com/yujishimojo/CMSC330_Project2</a>  </p>
+<ul>
+<li>C++ Header Files</li>
+<li>C++ Source Files</li>
+</ul>
+<h3 id="test-case">Test Case</h3>
+<p><a href="../assets/CMSC330_TestCase%28Project2%29.pdf">CMSC330_TestCase(Project2).pdf</a>  </p>
+<h2 id="flash-videos">Flash Videos</h2>
+<h3 id="week1-videos">Week1 Videos</h3>
+<ul>
+<li><a href="http://nova.umuc.edu/~jarc/cmsc330/video/design-1.html">Language Design - Part 1</a></li>
+<li><a href="http://nova.umuc.edu/~jarc/cmsc330/video/design-2.html">Language Design - Part 2</a></li>
+<li><a href="http://nova.umuc.edu/~jarc/cmsc330/video/trans-1.html">Language Translators- Part 1</a></li>
+<li><a href="http://nova.umuc.edu/~jarc/cmsc330/video/trans-2.html">Language Translators- Part 2</a></li>
+</ul>
+<h3 id="week2-videos">Week2 Videos</h3>
+<ul>
+<li><a href="http://nova.umuc.edu/~jarc/cmsc330/video/parsing-1.html">Recursive Descent Parsing - Part 1</a></li>
+<li><a href="http://nova.umuc.edu/~jarc/cmsc330/video/parsing-2.html">Recursive Descent Parsing - Part 2</a></li>
+</ul>
+<h3 id="week3-videos">Week3 Videos</h3>
+<ul>
+<li><a href="http://nova.umuc.edu/~jarc/cmsc330/video/scope-1.html">Scope, Visibility and Lifetime- Part 1</a></li>
+<li><a href="http://nova.umuc.edu/~jarc/cmsc330/video/scope-2.html">Scope, Visibility and Lifetime- Part 2</a></li>
+<li><a href="http://nova.umuc.edu/~jarc/cmsc330/video/memory-1.html">Memory Allocation- Part 1</a></li>
+<li><a href="http://nova.umuc.edu/~jarc/cmsc330/video/memory-2.html">Memory Allocation- Part 2</a></li>
+</ul>
+<h3 id="week4-videos">Week4 Videos</h3>
+<ul>
+<li><a href="http://nova.umuc.edu/~jarc/cmsc330/video/code-1.html">Intermediate Code Generation - Part 1</a></li>
+<li><a href="http://nova.umuc.edu/~jarc/cmsc330/video/code-2.html">Intermediate Code Generation - Part 2</a></li>
+</ul>
+<h3 id="week5-videos">Week5 Videos</h3>
+<ul>
+<li><a href="http://nova.umuc.edu/~jarc/cmsc330/video/parameters-1.html">Parameter Passing Techniques- Part 1</a></li>
+<li><a href="http://nova.umuc.edu/~jarc/cmsc330/video/parameters-2.html">Parameter Passing Techniques- Part 2</a></li>
+<li><a href="http://nova.umuc.edu/~jarc/cmsc330/video/parameters-3.html">Parameter Passing Techniques- Part 3</a></li>
+<li><a href="http://nova.umuc.edu/~jarc/cmsc330/video/parameters-4.html">Parameter Passing Techniques- Part 4</a></li>
+</ul>
+<h3 id="week6-videos">Week6 Videos</h3>
+<ul>
+<li><a href="http://nova.umuc.edu/~jarc/cmsc330/video/generics-1.html">Type Parameterization - Part 1</a></li>
+<li><a href="http://nova.umuc.edu/~jarc/cmsc330/video/generics-2.html">Type Parameterization - Part 2</a></li>
+<li><a href="http://nova.umuc.edu/~jarc/cmsc330/video/generics-3.html">Type Parameterization - Part 3</a></li>
+<li><a href="http://nova.umuc.edu/~jarc/cmsc330/video/generics-4.html">Type Parameterization - Part 4</a></li>
+</ul>
+<h3 id="week7-videos">Week7 Videos</h3>
+<ul>
+<li><a href="http://nova.umuc.edu/~jarc/cmsc330/video/inherit-1.html">Uses of Inheritance - Part 1</a></li>
+<li><a href="http://nova.umuc.edu/~jarc/cmsc330/video/inherit-2.html">Uses of Inheritance - Part 2</a></li>
+</ul>
+<h3 id="week8-videos">Week8 Videos</h3>
+<ul>
+<li><a href="http://nova.umuc.edu/~jarc/cmsc330/video/shared-1.html">Competition Synchronization - Part 1</a></li>
+<li><a href="http://nova.umuc.edu/~jarc/cmsc330/video/shared-2.html">Competition Synchronization - Part 2</a></li>
+</ul>
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+        </div>
+        
+          <a href="#" class="md-top md-icon" data-md-component="top" hidden>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12Z"/></svg>
+            Back to top
+          </a>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+    <nav class="md-footer__inner md-grid" aria-label="Footer" >
+      
+        
+        <a href="../bmgt317-decision-making/" class="md-footer__link md-footer__link--prev" aria-label="Previous: BMGT317 - Decision Making" rel="prev">
+          <div class="md-footer__button md-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+          </div>
+          <div class="md-footer__title">
+            <div class="md-ellipsis">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              BMGT317 - Decision Making
+            </div>
+          </div>
+        </a>
+      
+      
+        
+        <a href="../acct220-principles-of-accounting-i/" class="md-footer__link md-footer__link--next" aria-label="Next: ACCT220 - Principles of Accounting I" rel="next">
+          <div class="md-footer__title">
+            <div class="md-ellipsis">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              ACCT220 - Principles of Accounting I
+            </div>
+          </div>
+          <div class="md-footer__button md-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11H4Z"/></svg>
+          </div>
+        </a>
+      
+    </nav>
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    <script id="__config" type="application/json">{"base": "..", "features": ["navigation.expand", "navigation.top"], "search": "../assets/javascripts/workers/search.16e2a7d4.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.config.lang": "en", "search.config.pipeline": "trimmer, stopWordFilter", "search.config.separator": "[\\s\\-]+", "search.placeholder": "Search", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version.title": "Select version"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.5a2dcb6a.min.js"></script>
+      
+    
+    
+  </body>
+</html>

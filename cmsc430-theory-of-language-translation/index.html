@@ -1,0 +1,1278 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-8.5.10">
+    
+    
+      
+        <title>CMSC430 - Theory of Language Translation - UMUC Learning Archive</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.975780f9.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.2505c338.min.css">
+        
+      
+      
+
+    
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="None" data-md-color-accent="None">
+  
+    
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#cmsc430-theory-of-language-translation" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="UMUC Learning Archive" class="md-header__button md-logo" aria-label="UMUC Learning Archive" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            UMUC Learning Archive
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              CMSC430 - Theory of Language Translation
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="UMUC Learning Archive" class="md-nav__button md-logo" aria-label="UMUC Learning Archive" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    UMUC Learning Archive
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        Course List
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cmsc335-object-oriented-and-concurrent-programming/" class="md-nav__link">
+        CMSC335 - Object-Oriented and Concurrent Programming
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cmsc350-data-structures-and-analysis/" class="md-nav__link">
+        CMSC350 - Data Structures and Analysis
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mrkt310-marketing-principles/" class="md-nav__link">
+        MRKT310 - Marketing Principles
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cmsc405-computer-graphics/" class="md-nav__link">
+        CMSC405 - Computer Graphics
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cmsc325-game-design-and-development/" class="md-nav__link">
+        CMSC325 - Game Design and Development
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bmgt317-decision-making/" class="md-nav__link">
+        BMGT317 - Decision Making
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cmsc330-advanced-programming-languages/" class="md-nav__link">
+        CMSC330 - Advanced Programming Languages
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../acct220-principles-of-accounting-i/" class="md-nav__link">
+        ACCT220 - Principles of Accounting I
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../econ103-economics-in-the-information-age/" class="md-nav__link">
+        ECON103 - Economics in the Information Age
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hist364-emergence-of-modern-america-1900-to-1945/" class="md-nav__link">
+        HIST364 - Emergence of Modern America 1900 to 1945
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cmsc412-operating-systems/" class="md-nav__link">
+        CMSC412 - Operating Systems
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cmis330-software-engineering-principles-and-techniques/" class="md-nav__link">
+        CMIS330 - Software Engineering Principles and Techniques
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../libs150-information-literacy-and-research-methods/" class="md-nav__link">
+        LIBS150 - Information Literacy and Research Methods
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+    
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          CMSC430 - Theory of Language Translation
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        CMSC430 - Theory of Language Translation
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#configuring-a-linux-environment-installing-cygwin-for-32-bit-windows-7" class="md-nav__link">
+    Configuring A Linux Environment - Installing Cygwin for 32-bit Windows 7
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week-1-discussion" class="md-nav__link">
+    Week 1 Discussion
+  </a>
+  
+    <nav class="md-nav" aria-label="Week 1 Discussion">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#professors-comment" class="md-nav__link">
+    Professor's comment
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#my-answer" class="md-nav__link">
+    My answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week-2-discussion" class="md-nav__link">
+    Week 2 Discussion
+  </a>
+  
+    <nav class="md-nav" aria-label="Week 2 Discussion">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_1" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week-2-project-1-discussion" class="md-nav__link">
+    Week 2 Project 1 Discussion
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week-2-project-1-skeleton-code" class="md-nav__link">
+    Week 2 Project 1 Skeleton Code
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week-2-project-1-decoupling-the-listing-code" class="md-nav__link">
+    Week 2 Project 1 Decoupling the Listing Code
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week-2-test-data-for-project-1" class="md-nav__link">
+    Week 2 Test Data for Project 1
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week-3-discussion" class="md-nav__link">
+    Week 3 Discussion
+  </a>
+  
+    <nav class="md-nav" aria-label="Week 3 Discussion">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_2" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_1" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week-4-project-2-submit-files" class="md-nav__link">
+    Week 4 Project 2 Submit Files
+  </a>
+  
+    <nav class="md-nav" aria-label="Week 4 Project 2 Submit Files">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#test-data-will-be-provide-to-test-each-of-the-above-cases" class="md-nav__link">
+    Test data will be provide to test each of the above cases.
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#c-for-java-programmers-inheritance-in-c" class="md-nav__link">
+    [C++ for Java Programmers] Inheritance in C++
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#c-for-java-programmers-separating-the-interface-from-the-implementation" class="md-nav__link">
+    [C++ for Java Programmers] Separating the Interface from the Implementation
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#c-for-java-programmers-memory-allocation-of-objects" class="md-nav__link">
+    [C++ for Java Programmers] Memory Allocation of Objects
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#c-for-java-programmers-managing-include-preprocessor-commands" class="md-nav__link">
+    [C++ for Java Programmers] Managing Include Preprocessor Commands
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cmis320-relational-database-concepts-and-applications/" class="md-nav__link">
+        CMIS320 - Relational Database Concepts and Applications
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cmis435-computer-networking/" class="md-nav__link">
+        CMIS435 - Computer Networking
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wrtg393-advanced-technical-writing/" class="md-nav__link">
+        WRTG393 - Advanced Technical Writing
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cmsc495-current-trends-and-projects-in-computer-science/" class="md-nav__link">
+        CMSC495 - Current Trends and Projects in Computer Science
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#configuring-a-linux-environment-installing-cygwin-for-32-bit-windows-7" class="md-nav__link">
+    Configuring A Linux Environment - Installing Cygwin for 32-bit Windows 7
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week-1-discussion" class="md-nav__link">
+    Week 1 Discussion
+  </a>
+  
+    <nav class="md-nav" aria-label="Week 1 Discussion">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#professors-comment" class="md-nav__link">
+    Professor's comment
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#my-answer" class="md-nav__link">
+    My answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week-2-discussion" class="md-nav__link">
+    Week 2 Discussion
+  </a>
+  
+    <nav class="md-nav" aria-label="Week 2 Discussion">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_1" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week-2-project-1-discussion" class="md-nav__link">
+    Week 2 Project 1 Discussion
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week-2-project-1-skeleton-code" class="md-nav__link">
+    Week 2 Project 1 Skeleton Code
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week-2-project-1-decoupling-the-listing-code" class="md-nav__link">
+    Week 2 Project 1 Decoupling the Listing Code
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week-2-test-data-for-project-1" class="md-nav__link">
+    Week 2 Test Data for Project 1
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week-3-discussion" class="md-nav__link">
+    Week 3 Discussion
+  </a>
+  
+    <nav class="md-nav" aria-label="Week 3 Discussion">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_2" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_1" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week-4-project-2-submit-files" class="md-nav__link">
+    Week 4 Project 2 Submit Files
+  </a>
+  
+    <nav class="md-nav" aria-label="Week 4 Project 2 Submit Files">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#test-data-will-be-provide-to-test-each-of-the-above-cases" class="md-nav__link">
+    Test data will be provide to test each of the above cases.
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#c-for-java-programmers-inheritance-in-c" class="md-nav__link">
+    [C++ for Java Programmers] Inheritance in C++
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#c-for-java-programmers-separating-the-interface-from-the-implementation" class="md-nav__link">
+    [C++ for Java Programmers] Separating the Interface from the Implementation
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#c-for-java-programmers-memory-allocation-of-objects" class="md-nav__link">
+    [C++ for Java Programmers] Memory Allocation of Objects
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#c-for-java-programmers-managing-include-preprocessor-commands" class="md-nav__link">
+    [C++ for Java Programmers] Managing Include Preprocessor Commands
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+<h1 id="cmsc430-theory-of-language-translation">CMSC430 - Theory of Language Translation</h1>
+<h2 id="configuring-a-linux-environment-installing-cygwin-for-32-bit-windows-7">Configuring A Linux Environment - Installing Cygwin for 32-bit Windows 7</h2>
+<ol>
+<li>Access to <a href="http://www.cygwin.com/install.html">http://www.cygwin.com/install.html</a></li>
+<li>Download and run setup-x86.exe</li>
+<li>Select Root Intall Directory -&gt; C:\cygwin</li>
+<li>Select Local Package Directory -&gt; C:\Users\username\Downloads</li>
+<li>Select Internet Connection -&gt; Direct Connection</li>
+<li>Choose A Download Site -&gt; choose a mirror site closer（.ac.jp）</li>
+<li>Select Packages</li>
+</ol>
+<hr />
+<ul>
+<li>Devel (Cur)<ul>
+<li>Bin<ul>
+<li>binutils: GNU assembler, linker, and similar utilities</li>
+<li>gcc-core: GNU Compiler Collection (C, OpenMP)</li>
+<li>gettext: GNU Internationalization development utilities</li>
+<li>mingw-gcc-core: GNU Compiler Collection (C, OpenMP)</li>
+<li>mingw-gcc-core-g++: GNU Compiler Collection (C, OpenMP)</li>
+<li>mingw-runtime: MinGW.org MSVC &amp; compiler runtime headers and runtime</li>
+</ul>
+</li>
+<li>Bin/Src<ul>
+<li>bison: GNU yacc-compatible parser generator</li>
+<li>flex: A fast lexical analyzer generator</li>
+<li>gcc-g++: GNU Compiler Collection (C++)</li>
+<li>make: The GNU version of the 'make' utility</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Resolving Dependencies -&gt; Select required packages</li>
+<li>The installation is complete within 10 minutes</li>
+</ul>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>whereis<span class="w"> </span>gcc
+gcc:<span class="w"> </span>/usr/bin/gcc.exe<span class="w"> </span>/usr/lib/gcc<span class="w"> </span>/usr/share/man/man1/gcc.1.gz<span class="w"> </span>/usr/src/gcc-4.9.2-1.src/gcc.cygport
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>whereis<span class="w"> </span>bison
+bison:<span class="w"> </span>/usr/src/bison-3.0.2-1.src/bison.cygport
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>whereis<span class="w"> </span>flex
+flex:<span class="w"> </span>/usr/src/flex-2.5.39-1/flex.mknetrel<span class="w"> </span>/usr/src/flex-2.5.39-1/flex.skl
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>whereis<span class="w"> </span>make
+make:<span class="w"> </span>/usr/src/make-4.0-2/make.1<span class="w"> </span>/usr/src/make-4.0-2/make.lnk<span class="w"> </span>/usr/src/make-4.0-2/make.mknetrel
+</code></pre></div>
+<ul>
+<li>Additional Packages<ul>
+<li>Editors<ul>
+<li>vim: VI IMproved - enhanced vi editor</li>
+<li>vim-common: VI IMproved - enhanced vi editor (common runtime)</li>
+</ul>
+</li>
+<li>Net<ul>
+<li>bind: DNS server</li>
+<li>curl: Multi-potocol file transfer tool</li>
+<li>whois: GNU Whois</li>
+<li>ping: A basic network tool to test IP network conectivity</li>
+</ul>
+</li>
+<li>Web<ul>
+<li>wget: Utility to retrieve files from the WWW via HTTP and FTP</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h2 id="week-1-discussion">Week 1 Discussion</h2>
+<h3 id="question">Question</h3>
+<p>Languages can be fully compiled, fully interpreted or partially compiled and then interpreted. Choose a language from the list of the top 20 currently most popular languages at <a href="http://www.tiobe.com/index.php/content/paperinfo/tpci/index.html.">http://www.tiobe.com/index.php/content/paperinfo/tpci/index.html.</a> Choose one that has not already been chosen by one of your classmates. Discuss which of the three translations mechanisms is used with that language. Offer some rationale for why that mechanism was chosen.  </p>
+<h3 id="answer">Answer</h3>
+<p>I chose Java. When you run a Java program, your source code is partially compiled by the Java compiler and then interpreted by Java Virtual Machine (JVM). The JVM allows you to develop programs without dependence on operating systems.  </p>
+<p>A major function of JVM is supporting garbage collection, which automatically frees dynamically allocated memory on the heap. When you create a instance of an object by using new operator, memory is automatically allocated on the heap. Therefore, you don't have to care about memory allocation and deallocation unlike C.  </p>
+<h3 id="professors-comment">Professor's comment</h3>
+<p>What is the difference between the original JVMs and the newer JIT compilers?  </p>
+<h3 id="my-answer">My answer</h3>
+<p>Professor,  </p>
+<p>The original JVM was designed as an interpreter called the Java interpreter for the Java bytecode. The bytecode is an abstract machine language for the JVMs. It is analyzed, and then executed by byte by the interpreter. On the other hand, JIT compilers load the bytecode into memory and compile it to the native code by method before execution. Although a JIT compiler uses more memory because it stores the compiled native code in memory temporarily, it will enhance execution speed of the application.  </p>
+<p>Using Java HotSpot VM is a hybrid approach between the interpreter and JIT compilers. It compiles only repetitive methods to the native code.  </p>
+<h2 id="week-2-discussion">Week 2 Discussion</h2>
+<h3 id="question_1">Question</h3>
+<p>Define some language using a regular expression. The language must contain an infinite number of strings. The underlying alphabet must have at least three different characters. Draw a deterministic finite state automaton that accepts the strings of that language. Give two character strings that are accepted by that finite state automaton and two that are not.  </p>
+<p>There is a nice tool available for helping you understand regular expressions and draw finite state automata. It is called JFLAP. I would encourage you to download it and use it for this exercise.  </p>
+<h2 id="week-2-project-1-discussion">Week 2 Project 1 Discussion</h2>
+<p>Be sure to read all the attached posts before beginning the first project. Also post any questions about the project as a response to this topic.  </p>
+<p>In particular you should be sure to read the following three topics I have posted:  </p>
+<ul>
+<li>Project 1 Skeleton Code</li>
+<li>Test Data for Project 1</li>
+<li>Decoupling the Listing Code</li>
+</ul>
+<h2 id="week-2-project-1-skeleton-code">Week 2 Project 1 Skeleton Code</h2>
+<p>Project 1 involves writing the lexical analyzer for the compiler. It requires that you provide an input file for flex that generates the lexical analyzer. The main method can be included in that file. I would recommend that you provide a separate C++ file for the code that generates the compilation listing. I suggest also providing a file named tokens.h, which contains the token definitions as an enumerated type. In project 2, this file will be automatically generated by bison. You must also include a makefile that builds your program. To help you with this project, I have provided a skeleton of the flex input, a skeleton tokens.h file and a possible makefile. None of these are requirements, just some help getting you started if you need it:  </p>
+<ul>
+<li>scanner.l <a href="http://nova.umuc.edu/~jarc/cmsc430/scanner.html">http://nova.umuc.edu/~jarc/cmsc430/scanner.html</a></li>
+<li>tokens.h <a href="http://nova.umuc.edu/~jarc/cmsc430/tokens.html">http://nova.umuc.edu/~jarc/cmsc430/tokens.html</a></li>
+<li>makefile <a href="http://nova.umuc.edu/~jarc/cmsc430/makefile.html">http://nova.umuc.edu/~jarc/cmsc430/makefile.html</a></li>
+</ul>
+<p>In addition, here are examples of how the outputs should look for a correct program and one that contains two lexical errors:  </p>
+<ul>
+<li>successful compilation <a href="http://nova.umuc.edu/~jarc/cmsc430/success.html">http://nova.umuc.edu/~jarc/cmsc430/success.html</a></li>
+<li>lexical error <a href="http://nova.umuc.edu/~jarc/cmsc430/failure.html">http://nova.umuc.edu/~jarc/cmsc430/failure.html</a></li>
+</ul>
+<h2 id="week-2-project-1-decoupling-the-listing-code">Week 2 Project 1 Decoupling the Listing Code</h2>
+<p>As a matter of good object-oriented design, it is a good idea to decouple the code that displays the error messages from the flex source code. In the later stages of this project, there will be syntactic and semantic errors. The code for displaying and counting these errors should be separate from the flex and bison code since it will be called from both places.  </p>
+<p>In the skeleton code that I have provided you I am calling the functions as members of a Listing class. If defined as a class, this would really be defining a singleton object. One way to create a singleton is to make all the functions and data static. The standard practice in C++ is to put the class definition in the header file listing.h and the bodies of the member functions in a corresponding .cc file.  </p>
+<p>Because, unlike Java, C++ does not require all functions to be put in classes, another alternative would be to define these as ordinary functions that are not members of any class. In that case the function prototypes would still go in listing.h and the function bodies in the corresponding .cc file.  </p>
+<p>In the call to the appendError function I have passed in a parameter named LEXICAL. This is to designate that this error is a lexical error. My suggestion would be to define an enumerated type as follows:  </p>
+<div class="highlight"><pre><span></span><code>enum ErrorType {LEXICAL, SYNTAX, SEMANTIC};
+</code></pre></div>
+<p>The listing.h file would be a good place to put this enumerated type definition. By supplying the error type, the Listing class can keep a count of the number of messages of each kind, which should be displayed when the end of the program is reached. Adding another function to the Listing class to display the error count is best way to accomplish this.  </p>
+<p>Finally, let me explain the purpose of the appendError function. It should queue up the error messages so they are displayed at the end of the line. All error messages that occurred on that line can then be displayed by the nextLine function once the line is complete.  </p>
+<h2 id="week-2-test-data-for-project-1">Week 2 Test Data for Project 1</h2>
+<p>Attached are the three test cases you should use for project 1. The first is an example of a correct program. The second is one that contains lexical errors. The third one is to test to be sure you are generating correct tokens.  </p>
+<ul>
+<li>test1.txt (191 Bytes) <a href="https://learn.umuc.edu/d2l/le/47318/discussions/posts/7416507/ViewAttachment?fileId=2017001">https://learn.umuc.edu/d2l/le/47318/discussions/posts/7416507/ViewAttachment?fileId=2017001</a></li>
+<li>test2.txt (191 Bytes) <a href="https://learn.umuc.edu/d2l/le/47318/discussions/posts/7416507/ViewAttachment?fileId=2017002">https://learn.umuc.edu/d2l/le/47318/discussions/posts/7416507/ViewAttachment?fileId=2017002</a></li>
+<li>test3.txt (313 Bytes) <a href="https://learn.umuc.edu/d2l/le/47318/discussions/posts/7416507/ViewAttachment?fileId=2017003">https://learn.umuc.edu/d2l/le/47318/discussions/posts/7416507/ViewAttachment?fileId=2017003</a></li>
+</ul>
+<h2 id="week-3-discussion">Week 3 Discussion</h2>
+<h3 id="question_2">Question</h3>
+<p>Define a language that is not a regular language using a context-free grammar that is not ambiguous. The alphabet of the<br />
+language must contain at least five characters. Describe in English the strings of the language. Choose any string that is in<br />
+the language and demonstrate that it is in the language by showing the left-most derivation that derives it. Draw the parse<br />
+tree that corresponds to the left-most derivation. Give an example of one string that is not in the language.  </p>
+<h3 id="answer_1">Answer</h3>
+<p>My language:  </p>
+<p>A -&gt; I = E I -&gt; E | x | y | z | E -&gt; E + T | T T -&gt; T * F | F F -&gt; ( E ) | I  </p>
+<p>The left-most derivation:  </p>
+<p>A -&gt; I = E  </p>
+<ul>
+<li>
+<p>&gt; x = E</p>
+</li>
+<li>
+<p>&gt; x = E + T</p>
+</li>
+<li>
+<p>&gt; x = T + T</p>
+</li>
+<li>
+<p>&gt; x = F + T</p>
+</li>
+<li>
+<p>&gt; x = ( E ) + T</p>
+</li>
+<li>
+<p>&gt; x = ( T ) + T</p>
+</li>
+<li>
+<p>&gt; x = ( T * F ) + T</p>
+</li>
+<li>
+<p>&gt; x = ( F * F ) + T</p>
+</li>
+<li>
+<p>&gt; x = ( I * F ) + T</p>
+</li>
+<li>
+<p>&gt; x = ( x * F ) + T</p>
+</li>
+<li>
+<p>&gt; x = ( x * I ) + T</p>
+</li>
+<li>
+<p>&gt; x = ( x * y ) + T</p>
+</li>
+<li>
+<p>&gt; x = ( x * y ) + F</p>
+</li>
+<li>
+<p>&gt; x = ( x * y ) + ( E )</p>
+</li>
+<li>
+<p>&gt; x = ( x * y ) + ( T )</p>
+</li>
+<li>
+<p>&gt; x = ( x * y ) + ( T * F )</p>
+</li>
+<li>
+<p>&gt; x = ( x * y ) + ( F * F )</p>
+</li>
+<li>
+<p>&gt; x = ( x * y ) + ( ( E ) * F )</p>
+</li>
+<li>
+<p>&gt; x = ( x * y ) + ( ( E + T ) * F )</p>
+</li>
+<li>
+<p>&gt; x = ( x * y ) + ( ( T + T ) * F )</p>
+</li>
+<li>
+<p>&gt; x = ( x * y ) + ( ( F + T ) * F )</p>
+</li>
+<li>
+<p>&gt; x = ( x * y ) + ( ( I + T ) * F )</p>
+</li>
+<li>
+<p>&gt; x = ( x * y ) + ( ( x + T ) * F )</p>
+</li>
+<li>
+<p>&gt; x = ( x * y ) + ( ( x + F ) * F )</p>
+</li>
+<li>
+<p>&gt; x = ( x * y ) + ( ( x + I ) * F )</p>
+</li>
+<li>
+<p>&gt; x = ( x * y ) + ( ( x + y ) * F )</p>
+</li>
+<li>
+<p>&gt; x = ( x * y ) + ( ( x + y ) * I )</p>
+</li>
+<li>
+<p>&gt; x = ( x * y ) + ( ( x + y ) * z )</p>
+</li>
+</ul>
+<p>An example of one string that is not in the language:</p>
+<p>x = ( a * b ) + ( ( x + y ) * z )  </p>
+<h2 id="week-4-project-2-submit-files">Week 4 Project 2 Submit Files</h2>
+<p>The second project involves writing the syntactic analyzer for the compiler that was begun in the previous project. The grammar of the language is the following:  </p>
+<p><span style="color:red">program</span>:<br />
+&nbsp;&nbsp;{<span style="color:red">function</span>}  </p>
+<p><span style="color:red">function</span>:<br />
+&nbsp;&nbsp;<span style="color:blue">FUNCTION IDENTIFIER</span> [<span style="color:red">parameters</span>] <span style="color:blue">RETURNS</span> <span style="color:red">type</span> <span style="color:blue">;</span> <span style="color:red">body</span>  </p>
+<p><span style="color:red">parameters:</span><br />
+&nbsp;&nbsp;<span style="color:red">parameter</span> {<span style="color:blue">,</span> <span style="color:red">parameter</span>}  </p>
+<p><span style="color:red">parameter:</span><br />
+&nbsp;&nbsp;<span style="color:blue">IDENTIFIER</span> : <span style="color:red">type</span>  </p>
+<p><span style="color:red">type</span>:<br />
+&nbsp;&nbsp;<span style="color:blue">INTEGER</span> | <span style="color:blue">REAL</span> | <span style="color:blue">BOOLEAN</span>  </p>
+<p><span style="color:red">body</span>:<br />
+&nbsp;&nbsp;{<span style="color:red">variable</span>} <span style="color:blue">BEGIN</span> <span style="color:red">statement</span> <span style="color:blue">END ;</span>  </p>
+<p><span style="color:red">variable</span>:<br />
+&nbsp;&nbsp;<span style="color:blue">IDENTIFIER :</span> <span style="color:red">type</span> <span style="color:blue">IS</span> <span style="color:red">statement</span>  </p>
+<p><span style="color:red">statement</span>:<br />
+&nbsp;&nbsp;<span style="color:red">expression</span> <span style="color:blue">;</span> |<br />
+&nbsp;&nbsp;<span style="color:blue">IF</span> <span style="color:red">expression</span> <span style="color:blue">THEN</span> <span style="color:red">statement</span> <span style="color:blue">ELSE</span> <span style="color:red">statement</span> <span style="color:blue">ENDIF ;</span>  </p>
+<p><span style="color:red">expression</span>:<br />
+&nbsp;&nbsp;<span style="color:blue">IDENTIFIER</span> |<br />
+&nbsp;&nbsp;<span style="color:blue">IDENTIFIER (</span><span style="color:red">expression</span> {<span style="color:blue">,</span> <span style="color:red">expression</span>}<span style="color:blue">)</span> |<br />
+&nbsp;&nbsp;<span style="color:blue">INT_LITERAL</span> | <span style="color:blue">REAL_LITERAL</span> | <span style="color:blue">BOOLEAN_LITERAL</span> |<br />
+&nbsp;&nbsp;<span style="color:blue">NOT</span> <span style="color:red">expression</span> |<br />
+&nbsp;&nbsp;<span style="color:red">expression operator expression</span> |<br />
+&nbsp;&nbsp;<span style="color:blue">(</span><span style="color:red">expression</span><span style="color:blue">)</span>  </p>
+<p><span style="color:red">operator</span>: <span style="color:blue">ADDOP</span> | <span style="color:blue">MULOP</span> | <span style="color:blue">RELOP</span> | <span style="color:blue">AND</span> | <span style="color:blue">OR</span>  </p>
+<p>In the above grammar, the red symbols are nonterminals, the blue symbols are terminals and the black punctuation are EBNF metasymbols. The braces denote repetition 0 or more times and the brackets denote optional.  </p>
+<p>The grammar must be rewritten to eliminate the EBNF brace and bracket metasymbols and to incorporate the significance of parentheses, operator precedence and left associativity for all operators. Among arithmetic operators the multiplying operators have higher precedence than the adding operators. All relational operators have the same precedence. Among the binary logical operators, and has higher precedence than or. Of the categories of operators, the unary logical operator has highest precedence, the arithmetic operators have next highest precedence, followed by the relational operators and finally the binary logical operators. The directives to specify precedence and associativity, such as %prec and %left, may not be used  </p>
+<p>The syntactic analyzer should be created using bison. It should detect and recover from syntax errors to the extent possible. The semicolon should be used as the primary synchronization token. The compiler should produce a listing of the program with error messages included after the line in which they occur. A count of the number of lexical and syntactic errors and the number of total errors should follow the compilation listing.  </p>
+<p>Your parser should, however, be able to correctly parse any syntactically correct program without any problem.  </p>
+<p>You will lose points from the design portion of your grade if your bison input produces any shift/reduce or reduce/reduce errors.  </p>
+<p>The 40 points that you will receive for the functionality portion of your grade on this project will be based two criteria shown below:</p>
+<ul>
+<li>Parses all syntactically correct programs      22 points  </li>
+<li>Detects and recovers from errors in the function header      3 points  </li>
+<li>Detects and recovers from errors in variable declarations      3 points  </li>
+<li>Detects and recovers from errors in conditional expressions      3 points  </li>
+<li>Detects and recovers from errors in arithmetic expressions      3 points  </li>
+<li>Detects and recovers from errors in the function body      3 points  </li>
+<li>Detects and recovers from multiple errors      3 points  </li>
+</ul>
+<h3 id="test-data-will-be-provide-to-test-each-of-the-above-cases">Test data will be provide to test each of the above cases.</h3>
+<p>The next two phases of the project do not require that you implement error checking.  </p>
+<h2 id="c-for-java-programmers-inheritance-in-c">[C++ for Java Programmers] Inheritance in C++</h2>
+<p>Like Java, C++ is an object oriented language, however, there are some important differences. First when one class extends another class the syntax is a bit different as C++ does not have extends as a reserved word. It is written as follows:  </p>
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Derived</span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">Base</span><span class="w"> </span><span class="p">...</span>
+</code></pre></div>
+<p>It is important to specify the base class as public to ensure the type of inheritance that is familiar to you in Java because having it public is not the default. The syntax for calling the constructor of a super class is different also. Unlike Java, C++ does not have the reserved word super.  </p>
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Derived</span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">Base</span>
+<span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">     </span><span class="n">Derived</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">value</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Base</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+<span class="w">     </span><span class="p">{</span><span class="w"> </span><span class="p">...</span>
+</code></pre></div>
+<p>C++ member functions (methods) are not bound dynamically by default like they are in Java. To ensure dynamic binding, a member function must be declared as virtual in the base class. Failing to declare it as such causes a member function in a derived class with the same prototype (signature) to be considered redefining the function, rather than overriding it.  </p>
+<p>C++ has the equivalent of abstract methods, but they are called pure virtual functions and are declared as follows:  </p>
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Base</span>
+<span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">      </span><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">abstract_method</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</code></pre></div>
+<p>Interfaces can be created in C++, although C++ has no reserved word interface. To create an interface, we simply create a class that contains only pure virtual functions. To implement an interface, we use ordinary public class inheritance, as C++ has no reserved words implements. Because C++ allows multiple inheritance of classes, it is possible to extend a class and implement an interface.  </p>
+<h2 id="c-for-java-programmers-separating-the-interface-from-the-implementation">[C++ for Java Programmers] Separating the Interface from the Implementation</h2>
+<p>Unlike, Java, which allows the complete class definition to be written together, it customary practice in C++ to put the class definition, which contains only the function prototypes (method signatures) and the definition of the member variables (instance variables), in a header file whose name is the name of the class with a .h extension. The bodies of the member functions are then placed in a source file, whose name is the name of the class with a .cpp extension. Because the member function bodies are declared outside the class definition, the function names must be prepended with the class name followed by the scope resolution operator (::) as follows:  </p>
+<div class="highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="n">ClassName</span><span class="o">::</span><span class="n">functionName</span><span class="p">()</span><span class="w"> </span><span class="p">...</span>
+</code></pre></div>
+<p>C++ does allow function bodies to be placed in the class definition in a fashion that resembles Java, however, the signficance of doing so is different. When the body is included in the class definition, it is an implicit recommendation to the compiler to place the function inline, wherever it is called. Consequently, it is best only to place short, one or two line functions, in the class definition  </p>
+<h2 id="c-for-java-programmers-memory-allocation-of-objects">[C++ for Java Programmers] Memory Allocation of Objects</h2>
+<p>Unlike Java, C++ does not allocate objects on the heap. By default they are allocated on the compiler's run-time stack like ordinary variables of primitive types. In most cases, this is approach is adequate and because it is simplest since it does not require the instantiation step, so a declaration of an object in C++ looks as follows:  </p>
+<div class="highlight"><pre><span></span><code><span class="n">ClassName</span><span class="w"> </span><span class="n">object</span><span class="p">;</span>
+</code></pre></div>
+<p>The above declaration allocates space for that object on the stack. When calling the member functions (methods) of such objects, we use the dot operator just as we do in Java.  </p>
+<p>It is sometimes necessary or preferable to dynamically allocate objects on the heap. When that is the case, we must use a pointer and we must instantiate the object much like we do in Java. For example:  </p>
+<div class="highlight"><pre><span></span><code><span class="n">ClassName</span><span class="o">*</span><span class="w"> </span><span class="n">objectPointer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ClassName</span><span class="p">();</span>
+</code></pre></div>
+<p>When we call a member function (method) of an object that has been allocated on the heap, we must use the arrow (-&gt;) operator rather than the dot operator.  </p>
+<h2 id="c-for-java-programmers-managing-include-preprocessor-commands">[C++ for Java Programmers] Managing Include Preprocessor Commands</h2>
+<p>One of the greatest difficulties that Java programmers have when writing C++ programs is dealing with the preprocesssor include commands. Unlike Java, in C++ it standard practice to place the class definition in a header (.h) file of same name as the class and the bodies of the member functions (methods) in a corresponding source (.cpp) file. In order for one class to reference another class in any way, the client class must include the header file of the class that it is referencing. There are several approaches to managing include files.  </p>
+<p>The simplest approach is to place all the include commands in a single include file which is commonly referred to as stdafx.h, and have all the .cpp files include that header file. What is most important to understand is that the order in which the commands are listed is critically important. Every header file must be included after all other header files that it depends on. These dependencies are defined by whether a class corresponding to a header file references another class corresponding to another header file. Keep in mind that there are several ways that one class can reference another. It can be the result of calling a method in another class, containing an object whose type is another class, or finally because of inheritance, in which one class is derived from another class. If we view these dependencies as a directed graph, the order can be considered any topological order of the graph. Of course, such an order only exists when there are no circular dependencies. In that case, which occurs in project 2, an incomplete class definition is required to eliminate the inherent forward reference.  </p>
+<p>Although this approach is the simplest, one drawback to this approach is that whenever any header file is modified, the entire program must be recompiled. In the early days of C and C++, such an approach would have been unthinkable for large programs because compilers were much slower. Given the speed of computers and compilers today, this concern is much less important unless the program is very large.  </p>
+<p>Another approach is to put include commands only in the source files and to include only those header files that are needed. In this case, order is still vitally important. The advantage to this approach is that is minimizes recompilation. This is the approach I have used in my examples.  </p>
+<p>The final approach is to allow include commands in both source and other header file. Because a class definition can depend on another class, allowing header files to include other header file can simplify determining the dependencies. Like the second approach, this approach minimizes recompilation but it introduces the possibility of a header file being included more than once. There are two ways to circumvent this problem. The traditional approach was to use conditional compilation as follows:  </p>
+<div class="highlight"><pre><span></span><code><span class="cp">#define A_CLASS</span>
+<span class="cp">#ifndef A_CLASS</span>
+
+<span class="w">  </span><span class="n">The</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">definition</span>
+
+<span class="cp">#endif</span>
+</code></pre></div>
+<p>Many newer compilers provide a pragma for the approach, which is written as follows:  </p>
+<div class="highlight"><pre><span></span><code><span class="cp">#pragma once</span>
+</code></pre></div>
+<p>This pragma has the same effect as using conditional compilation.  </p>
+<p>You may choose whichever of these approaches that you prefer.</p>
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+        </div>
+        
+          <a href="#" class="md-top md-icon" data-md-component="top" hidden>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12Z"/></svg>
+            Back to top
+          </a>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+    <nav class="md-footer__inner md-grid" aria-label="Footer" >
+      
+        
+        <a href="../libs150-information-literacy-and-research-methods/" class="md-footer__link md-footer__link--prev" aria-label="Previous: LIBS150 - Information Literacy and Research Methods" rel="prev">
+          <div class="md-footer__button md-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+          </div>
+          <div class="md-footer__title">
+            <div class="md-ellipsis">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              LIBS150 - Information Literacy and Research Methods
+            </div>
+          </div>
+        </a>
+      
+      
+        
+        <a href="../cmis320-relational-database-concepts-and-applications/" class="md-footer__link md-footer__link--next" aria-label="Next: CMIS320 - Relational Database Concepts and Applications" rel="next">
+          <div class="md-footer__title">
+            <div class="md-ellipsis">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              CMIS320 - Relational Database Concepts and Applications
+            </div>
+          </div>
+          <div class="md-footer__button md-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11H4Z"/></svg>
+          </div>
+        </a>
+      
+    </nav>
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    <script id="__config" type="application/json">{"base": "..", "features": ["navigation.expand", "navigation.top"], "search": "../assets/javascripts/workers/search.16e2a7d4.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.config.lang": "en", "search.config.pipeline": "trimmer, stopWordFilter", "search.config.separator": "[\\s\\-]+", "search.placeholder": "Search", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version.title": "Select version"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.5a2dcb6a.min.js"></script>
+      
+    
+    
+  </body>
+</html>

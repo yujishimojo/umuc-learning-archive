@@ -1,0 +1,1865 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-8.5.10">
+    
+    
+      
+        <title>CMSC412 - Operating Systems - UMUC Learning Archive</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.975780f9.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.2505c338.min.css">
+        
+      
+      
+
+    
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="None" data-md-color-accent="None">
+  
+    
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#cmsc412-operating-systems" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="UMUC Learning Archive" class="md-header__button md-logo" aria-label="UMUC Learning Archive" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            UMUC Learning Archive
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              CMSC412 - Operating Systems
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="UMUC Learning Archive" class="md-nav__button md-logo" aria-label="UMUC Learning Archive" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    UMUC Learning Archive
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        Course List
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cmsc335-object-oriented-and-concurrent-programming/" class="md-nav__link">
+        CMSC335 - Object-Oriented and Concurrent Programming
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cmsc350-data-structures-and-analysis/" class="md-nav__link">
+        CMSC350 - Data Structures and Analysis
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mrkt310-marketing-principles/" class="md-nav__link">
+        MRKT310 - Marketing Principles
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cmsc405-computer-graphics/" class="md-nav__link">
+        CMSC405 - Computer Graphics
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cmsc325-game-design-and-development/" class="md-nav__link">
+        CMSC325 - Game Design and Development
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bmgt317-decision-making/" class="md-nav__link">
+        BMGT317 - Decision Making
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cmsc330-advanced-programming-languages/" class="md-nav__link">
+        CMSC330 - Advanced Programming Languages
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../acct220-principles-of-accounting-i/" class="md-nav__link">
+        ACCT220 - Principles of Accounting I
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../econ103-economics-in-the-information-age/" class="md-nav__link">
+        ECON103 - Economics in the Information Age
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hist364-emergence-of-modern-america-1900-to-1945/" class="md-nav__link">
+        HIST364 - Emergence of Modern America 1900 to 1945
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+    
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          CMSC412 - Operating Systems
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        CMSC412 - Operating Systems
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#week-1-discussion-the-world-of-operating-systems" class="md-nav__link">
+    Week 1 Discussion - The World of Operating Systems
+  </a>
+  
+    <nav class="md-nav" aria-label="Week 1 Discussion - The World of Operating Systems">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#homework-1" class="md-nav__link">
+    Homework 1
+  </a>
+  
+    <nav class="md-nav" aria-label="Homework 1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_1" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_1" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week-2-discussion-processes-vs-threads" class="md-nav__link">
+    Week 2 Discussion - Processes vs Threads
+  </a>
+  
+    <nav class="md-nav" aria-label="Week 2 Discussion - Processes vs Threads">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_2" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_2" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#homework-2" class="md-nav__link">
+    Homework 2
+  </a>
+  
+    <nav class="md-nav" aria-label="Homework 2">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_3" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer-for-question-a" class="md-nav__link">
+    Answer for Question A
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#execution-result" class="md-nav__link">
+    Execution Result
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer-for-question-b" class="md-nav__link">
+    Answer for Question B
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week-3-discussion-scheduling-algorithms" class="md-nav__link">
+    Week 3 Discussion - Scheduling Algorithms
+  </a>
+  
+    <nav class="md-nav" aria-label="Week 3 Discussion - Scheduling Algorithms">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_4" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_3" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#homework-3" class="md-nav__link">
+    Homework 3
+  </a>
+  
+    <nav class="md-nav" aria-label="Homework 3">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_5" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_4" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#execution-result_1" class="md-nav__link">
+    Execution Result
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week-4-discussion-memory-management" class="md-nav__link">
+    Week 4 Discussion - Memory Management
+  </a>
+  
+    <nav class="md-nav" aria-label="Week 4 Discussion - Memory Management">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_6" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_5" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week-5-discussion-file-systems" class="md-nav__link">
+    Week 5 Discussion - File Systems
+  </a>
+  
+    <nav class="md-nav" aria-label="Week 5 Discussion - File Systems">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_7" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#github-repository" class="md-nav__link">
+    GitHub Repository
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week-6-discussion-disk-scheduling" class="md-nav__link">
+    Week 6 Discussion - Disk Scheduling
+  </a>
+  
+    <nav class="md-nav" aria-label="Week 6 Discussion - Disk Scheduling">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_8" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_6" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#homework-6" class="md-nav__link">
+    Homework 6
+  </a>
+  
+    <nav class="md-nav" aria-label="Homework 6">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_9" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_7" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week-7-discussion-security" class="md-nav__link">
+    Week 7 Discussion - Security
+  </a>
+  
+    <nav class="md-nav" aria-label="Week 7 Discussion - Security">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_10" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_8" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week-8-discussion-lessons-learned" class="md-nav__link">
+    Week 8 Discussion - Lessons Learned
+  </a>
+  
+    <nav class="md-nav" aria-label="Week 8 Discussion - Lessons Learned">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_11" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_9" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#github-repository_1" class="md-nav__link">
+    GitHub Repository
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cmis330-software-engineering-principles-and-techniques/" class="md-nav__link">
+        CMIS330 - Software Engineering Principles and Techniques
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../libs150-information-literacy-and-research-methods/" class="md-nav__link">
+        LIBS150 - Information Literacy and Research Methods
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cmsc430-theory-of-language-translation/" class="md-nav__link">
+        CMSC430 - Theory of Language Translation
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cmis320-relational-database-concepts-and-applications/" class="md-nav__link">
+        CMIS320 - Relational Database Concepts and Applications
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cmis435-computer-networking/" class="md-nav__link">
+        CMIS435 - Computer Networking
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wrtg393-advanced-technical-writing/" class="md-nav__link">
+        WRTG393 - Advanced Technical Writing
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cmsc495-current-trends-and-projects-in-computer-science/" class="md-nav__link">
+        CMSC495 - Current Trends and Projects in Computer Science
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#week-1-discussion-the-world-of-operating-systems" class="md-nav__link">
+    Week 1 Discussion - The World of Operating Systems
+  </a>
+  
+    <nav class="md-nav" aria-label="Week 1 Discussion - The World of Operating Systems">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#homework-1" class="md-nav__link">
+    Homework 1
+  </a>
+  
+    <nav class="md-nav" aria-label="Homework 1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_1" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_1" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week-2-discussion-processes-vs-threads" class="md-nav__link">
+    Week 2 Discussion - Processes vs Threads
+  </a>
+  
+    <nav class="md-nav" aria-label="Week 2 Discussion - Processes vs Threads">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_2" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_2" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#homework-2" class="md-nav__link">
+    Homework 2
+  </a>
+  
+    <nav class="md-nav" aria-label="Homework 2">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_3" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer-for-question-a" class="md-nav__link">
+    Answer for Question A
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#execution-result" class="md-nav__link">
+    Execution Result
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer-for-question-b" class="md-nav__link">
+    Answer for Question B
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week-3-discussion-scheduling-algorithms" class="md-nav__link">
+    Week 3 Discussion - Scheduling Algorithms
+  </a>
+  
+    <nav class="md-nav" aria-label="Week 3 Discussion - Scheduling Algorithms">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_4" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_3" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#homework-3" class="md-nav__link">
+    Homework 3
+  </a>
+  
+    <nav class="md-nav" aria-label="Homework 3">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_5" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_4" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#execution-result_1" class="md-nav__link">
+    Execution Result
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week-4-discussion-memory-management" class="md-nav__link">
+    Week 4 Discussion - Memory Management
+  </a>
+  
+    <nav class="md-nav" aria-label="Week 4 Discussion - Memory Management">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_6" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_5" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week-5-discussion-file-systems" class="md-nav__link">
+    Week 5 Discussion - File Systems
+  </a>
+  
+    <nav class="md-nav" aria-label="Week 5 Discussion - File Systems">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_7" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#github-repository" class="md-nav__link">
+    GitHub Repository
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week-6-discussion-disk-scheduling" class="md-nav__link">
+    Week 6 Discussion - Disk Scheduling
+  </a>
+  
+    <nav class="md-nav" aria-label="Week 6 Discussion - Disk Scheduling">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_8" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_6" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#homework-6" class="md-nav__link">
+    Homework 6
+  </a>
+  
+    <nav class="md-nav" aria-label="Homework 6">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_9" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_7" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week-7-discussion-security" class="md-nav__link">
+    Week 7 Discussion - Security
+  </a>
+  
+    <nav class="md-nav" aria-label="Week 7 Discussion - Security">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_10" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_8" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#week-8-discussion-lessons-learned" class="md-nav__link">
+    Week 8 Discussion - Lessons Learned
+  </a>
+  
+    <nav class="md-nav" aria-label="Week 8 Discussion - Lessons Learned">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question_11" class="md-nav__link">
+    Question
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answer_9" class="md-nav__link">
+    Answer
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#github-repository_1" class="md-nav__link">
+    GitHub Repository
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+<h1 id="cmsc412-operating-systems">CMSC412 - Operating Systems</h1>
+<h2 id="week-1-discussion-the-world-of-operating-systems">Week 1 Discussion - The World of Operating Systems</h2>
+<h3 id="question">Question</h3>
+<p>Name (and post here as a reply to this topic) a few operating systems that you worked on (had contact with).  </p>
+<p>Describe your experience and answer comparative questions like:  </p>
+<ul>
+<li>
+<p>Which one was the oldest?</p>
+</li>
+<li>
+<p>What about the oddest?</p>
+</li>
+<li>
+<p>Which one was more fun?</p>
+</li>
+<li>
+<p>etc.</p>
+</li>
+</ul>
+<h3 id="answer">Answer</h3>
+<p>My first operating system using was Windows 2000 on my father's PC when I was in elementary school. Since I became interested in it, he bought me a PC with Windows XP. After I entered college, I purchased an iBook with Mac OS 10.4 Tiger because Mac OS was designated by my department. Currently, I am privately using MacBook with Mac OS 10.6 Snow Leopard. In my work, I have used Windows XP/Vista/7 and Mac OS 10.5 Leopard. I also have some experience with CentOS 5.x and 6.x as server operations sytems.  </p>
+<p>I think Mac OS X is a great operating system. Not only its pre-installed applications are functional and sophisticated, but command-line interface is very strong because it is FreeBSD based. In addition, I can run Windows on my Mac with VMware Fusion if needed.  </p>
+<p>The oddest and worst operating system I have used before is Windows Vista. There are few good free apps for it, and that was extremely slow especially when it booted up.  </p>
+<h2 id="homework-1">Homework 1</h2>
+<h3 id="question_1">Question</h3>
+<p>1. Solve Exercise 1.30 from the textbook, page 45. [5 points]  </p>
+<p>"Define the essential properties of the following types of operating systems:  </p>
+<p>a. Batch<br />
+b. Interactive<br />
+c. Time sharing<br />
+d. Real time<br />
+e. Network<br />
+f. Parallel<br />
+g. Distributed<br />
+h. Clustered<br />
+i. Handheld"  </p>
+<p>2. Using the information from module 1, (especially the commentary), please fill in the blanks in the following sentences:<br />
+[3 points = 0.3 * 10]  </p>
+<p>1. The hardware (the physical devices) is the ________ of the computer system, while the software is the ________ of the computer system.<br />
+2. The operating system is a piece of _________ that makes it possible for us to use a computer system.<br />
+3. The key word that applies to the operating system from the virtual-machine perspective is ____________.<br />
+4. The key word that applies to the operating system from the resource-manager perspective is _____________.<br />
+5. There are _________ generations of operating systems.<br />
+6. The hardware technology used for the computers of the third generation period was based on __________________.<br />
+7. A ___________ operating system allows users to be aware of the existence of multiple computers connected through a computer network, and shares resources across the network.<br />
+8. A ___________ is a program in execution, usually consisting of executable code (instructions), data, a stack, CPU register values, and other resources.<br />
+9. Modern operating systems allow a process to create (or _______) other processes (child processes), which in turn can create still other child processes, giving birth to a hierarchy of processes (a tree of processes).<br />
+10. A ___________ is a collection of related information, usually stored on a disk or on other external memory (floppy disk, CD, DVD, tape, flash drive, and so on).  </p>
+<p>You can post only the missing words like this:  </p>
+<p>1. xxxx<br />
+2. yyyy<br />
+....  </p>
+<p>10. zzzz  </p>
+<p>I would prefer the plain text format for your answers, instead of other formats like DOC, RTF etc. (do not attach files unless necessary)  </p>
+<h3 id="answer_1">Answer</h3>
+<p>1. body / soul<br />
+2. software<br />
+3. convenience<br />
+4. efficiency<br />
+5. four<br />
+6. integrated circuits<br />
+7. network<br />
+8. process<br />
+9. spawn<br />
+10. file  </p>
+<h2 id="week-2-discussion-processes-vs-threads">Week 2 Discussion - Processes vs Threads</h2>
+<h3 id="question_2">Question</h3>
+<p>Find common features and differences between processes and threads from several points of view (usage, size, execution, life cycle, implementation, etc.)  </p>
+<p>Then focus (and post here) on one common feature and/or difference that you found.  </p>
+<p>Do a little research and try to add a few things that are not presented in the online module commentary.  </p>
+<p>Please avoid repetition of the same list of similarities and differences.  </p>
+<p>I would suggest to pick one similarity / difference and elaborate a little bit on that subject, perhaps with concrete examples on how things are done on a certain OS or another.  </p>
+<p>Examples always help understanding the topic.  </p>
+<h3 id="answer_2">Answer</h3>
+<p>A process is an executable unit of a program, which includes executable image, cpu information. A thread is processing unit able to run concurrently which is created in a process.  </p>
+<p>For example, .exe file is a process on Windows. If you run notepad.exe, you can open and edit multiple windows in parallel. They are the same one process, but they each are individual threads.  </p>
+<h2 id="homework-2">Homework 2</h2>
+<h3 id="question_3">Question</h3>
+<p>A. Implement Program 2.8 from Module 2 Commentary<br />
+(and familiarize with C programming on nova in the process)  </p>
+<p>Create the "w2" directory in you nova home directory (mkdir w2). <br />
+Save the C source code on nova, in your "w2" directory, in the file "w28.c". Compile the source code with the command:  </p>
+<p>gcc w28.c -o w28  </p>
+<p>and thus we obtain the executable "w28". You can execute it with the command:  </p>
+<p>./w28  </p>
+<p>Run the program several times and notice the behaviour of the program.  </p>
+<p>Post the file "w28.c" and the executable "w28" in the Assignment folder (under H2 assignment).  </p>
+<p>B. Using the information from module 2, (especially the commentary), please fill in the blanks in the following sentences:<br />
+[4 points = 0.4 * 10]  </p>
+<p>1. The only way a process can come into existence is by being created by its __________ process.<br />
+2. In UNIX the first process is called the ________ process.<br />
+3. The fork() function in the parent returns a _______________, and the fork() function in the child returns _________.<br />
+4. The fork() function returns ______ if there is an error and it could not create a child process.<br />
+5. The CPU scheduling policy used in UNIX is called _________________.<br />
+6. A _________ of execution can be seen as a sort of small or lightweight process.<br />
+7. It is in the _________ method that we provide some work (some code statements) for a thread to execute.<br />
+8. Like processes, threads can be put to sleep (using the ________ method), and threads can wait for each other (using the _________ method).<br />
+9. The operating system component in charge of applying CPU scheduling is called the ___________, or more precisely, the __________________.<br />
+10. There are two main types of scheduling policies used today: _______________ scheduling and _______________ scheduling.  </p>
+<h3 id="answer-for-question-a">Answer for Question A</h3>
+<div class="highlight"><span class="filename">w28.c</span><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;unistd.h&gt;</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">pid</span><span class="p">;</span>
+<span class="w">    </span><span class="n">pid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fork</span><span class="p">();</span>
+<span class="w">    </span><span class="k">switch</span><span class="p">(</span><span class="n">pid</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="mi">-1</span><span class="p">:</span><span class="w"> </span>
+<span class="w">        </span><span class="cm">/* an error occurred */</span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;Fork error&quot;</span><span class="p">);</span><span class="w"> </span>
+<span class="w">        </span><span class="k">break</span><span class="p">;</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="mi">0</span><span class="p">:</span><span class="w">  </span>
+<span class="w">        </span><span class="cm">/* this code is executed by the child process */</span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;I am the child process</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span><span class="w"> </span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;My pid is %d</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">getpid</span><span class="p">());</span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;My parent&#39;s pid is %d</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">getppid</span><span class="p">());</span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;I have no child</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="k">break</span><span class="p">;</span>
+<span class="w">    </span><span class="k">default</span><span class="o">:</span><span class="w"> </span>
+<span class="w">        </span><span class="cm">/* this code is executed by the parent process */</span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;I am the parent process</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;My pid is %d</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">getpid</span><span class="p">());</span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;My parent&#39;s pid is %d</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">getppid</span><span class="p">());</span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;My child has the pid %d</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">pid</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="execution-result">Execution Result</h3>
+<div class="highlight"><pre><span></span><code>nova2&gt; ./w28
+I am the parent process
+My pid is 21332
+My parent&#39;s pid is 21262
+My child has the pid 21333
+I am the child process
+My pid is 21333
+My parent&#39;s pid is 21332
+I have no child
+</code></pre></div>
+<p>I executed the executable "w28" created from "w28.c." I could see the pid of the parent's parent, the parent's pid, and child's pid. After executing several times, pids are incremented randomly except for the pid of the parent's parent. After terminating the SSH connection, then the pid of the parent's parent is updated. In my execution results, the range of pids was between 9000s and 20000s.  </p>
+<h3 id="answer-for-question-b">Answer for Question B</h3>
+<p>1. parent<br />
+2. init<br />
+3. zero integer, non-zero integers<br />
+4. -1<br />
+5. time sharing<br />
+6. thread<br />
+7. start<br />
+8. sleep, wait<br />
+9. scheduler, the process scheduler<br />
+10. pre-emptive, non-pre-emptive  </p>
+<h2 id="week-3-discussion-scheduling-algorithms">Week 3 Discussion - Scheduling Algorithms</h2>
+<h3 id="question_4">Question</h3>
+<p>Pick one scheduling algorithm and give us your opinion about it; use different points of view (interactive/batch, slow/fast, easy/difficult to implement/understand, etc.)  </p>
+<p>The post should reflect your own understanding, use your own words (don't repeat paragraphs from the online material or the textbook).  </p>
+<p>If you pick an algorithm that was already chosen (and posted) by another colleague, your post should be original (try covering different angles, give some examples, etc.).   </p>
+<p>OR (optional): Suggest a new scheduling algorithm. Show its advantages and disadvantages.  </p>
+<h3 id="answer_3">Answer</h3>
+<p>The round-robin (RR) scheduling algorithm is designed especially for time-<br />
+sharing systems. It allows the system to switch between processes. Each process gets a small unit of CPU time called time quantum or time slice.  </p>
+<p>The advantage of this algorithm is not to cause resource starvation because the system doesn't prioritize processes.  </p>
+<h2 id="homework-3">Homework 3</h2>
+<h3 id="question_5">Question</h3>
+<p>Write a C program ("procs.c") that creates three processes: a parent process that creates two child processes.  </p>
+<p>The first child should do the following:  </p>
+<ul>
+<li>display "First child is born, my pid is ..."</li>
+<li>display 100 times the message "First child executes iteration X", where X is the number of the iteration</li>
+<li>display "First child dies quietly."</li>
+</ul>
+<p>The second child should do the following:  </p>
+<ul>
+<li>display "Second child is born, my pid is ..."</li>
+<li>display 100 times the message "Second child executes iteration X", where X is the number of the iteration</li>
+<li>display "Second child dies quietly."</li>
+</ul>
+<p>The parent process should do the following:</p>
+<ul>
+<li>display "Parent process is born, my pid is ..."</li>
+<li>create the first child</li>
+<li>create the second child</li>
+<li>wait for both children to complete their execution</li>
+<li>display "Parent process dies quietly."</li>
+</ul>
+<p>Compile the program on nova using gcc and name the executable "procs.exe". Execute the program several times and notice how the output of the two children interlace. All files (procs.c and procs.exe) should be placed in your nova home directory and also submitted under the H3 assignment.  </p>
+<p>A possible output of this program is:  </p>
+<div class="highlight"><pre><span></span><code>nova&gt; ./procs.exe
+Parent process is born, my pid is 7847
+First child is born, my pid is 7848
+First child executes iteration: 1
+First child executes iteration: 2
+First child executes iteration: 3
+First child executes iteration: 4
+First child executes iteration: 5
+Second child is born, my pid is 7849
+Second child executes iteration 1
+Second child executes iteration 2
+Second child executes iteration 3
+First child executes iteration: 6
+Second child executes iteration 4
+Second child executes iteration 5
+Second child executes iteration 6
+First child executes iteration: 7
+Second child executes iteration 7
+Second child executes iteration 8
+...
+Second child executes iteration 100
+Second child dies quietly.
+First child executes iteration: 8
+...
+First child executes iteration: 100
+First child dies quietly.
+Parent process dies quietly.
+</code></pre></div>
+<h3 id="answer_4">Answer</h3>
+<div class="highlight"><span class="filename">proc.c</span><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;unistd.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdbool.h&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">isParentSpawned</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">fork</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="cm">/* this code is executed by the child processes */</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">printf</span><span class="w"> </span><span class="p">(</span><span class="s">&quot;First child is born, my pid is %d</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">getpid</span><span class="p">());</span>
+<span class="w">                </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">100</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">printf</span><span class="w"> </span><span class="p">(</span><span class="s">&quot;First child executes iteration: %d</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">);</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">                </span><span class="n">printf</span><span class="w"> </span><span class="p">(</span><span class="s">&quot;First child dies quietly.</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+<span class="w">                </span><span class="n">_exit</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">printf</span><span class="w"> </span><span class="p">(</span><span class="s">&quot;Second child is born, my pid is %d</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">getpid</span><span class="p">());</span>
+<span class="w">                </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">100</span><span class="p">;</span><span class="w"> </span><span class="n">k</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">printf</span><span class="w"> </span><span class="p">(</span><span class="s">&quot;Second child executes iteration: %d</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">);</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">                </span><span class="n">printf</span><span class="w"> </span><span class="p">(</span><span class="s">&quot;Second child dies quietly.</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+<span class="w">                </span><span class="n">_exit</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="k">break</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="cm">/* this code is executed by the parent process */</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="n">isParentSpawned</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">false</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">printf</span><span class="w"> </span><span class="p">(</span><span class="s">&quot;Parent process is born, my pid is %d</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">getpid</span><span class="p">());</span>
+<span class="w">                </span><span class="n">isParentSpawned</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">w_pid</span><span class="p">;</span>
+<span class="w">            </span><span class="n">w_pid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">wait</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">w_pid</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">state</span><span class="o">++</span><span class="p">;</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">state</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">printf</span><span class="w"> </span><span class="p">(</span><span class="s">&quot;Parent process dies quietly.</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+<span class="w">                </span><span class="n">exit</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="execution-result_1">Execution Result</h3>
+<div class="highlight"><pre><span></span><code>nova2&gt; gcc procs.c -o procs.exe
+nova2&gt; ./procs.exe
+Parent process is born, my pid is 2032
+First child is born, my pid is 2033
+First child executes iteration: 1
+First child executes iteration: 2
+First child executes iteration: 3
+First child executes iteration: 4
+First child executes iteration: 5
+First child executes iteration: 6
+First child executes iteration: 7
+First child executes iteration: 8
+First child executes iteration: 9
+First child executes iteration: 10
+First child executes iteration: 11
+First child executes iteration: 12
+First child executes iteration: 13
+First child executes iteration: 14
+First child executes iteration: 15
+First child executes iteration: 16
+First child executes iteration: 17
+First child executes iteration: 18
+First child executes iteration: 19
+First child executes iteration: 20
+First child executes iteration: 21
+First child executes iteration: 22
+First child executes iteration: 23
+First child executes iteration: 24
+First child executes iteration: 25
+First child executes iteration: 26
+First child executes iteration: 27
+First child executes iteration: 28
+First child executes iteration: 29
+First child executes iteration: 30
+First child executes iteration: 31
+First child executes iteration: 32
+First child executes iteration: 33
+First child executes iteration: 34
+First child executes iteration: 35
+First child executes iteration: 36
+First child executes iteration: 37
+First child executes iteration: 38
+First child executes iteration: 39
+First child executes iteration: 40
+First child executes iteration: 41
+First child executes iteration: 42
+First child executes iteration: 43
+First child executes iteration: 44
+First child executes iteration: 45
+First child executes iteration: 46
+First child executes iteration: 47
+First child executes iteration: 48
+First child executes iteration: 49
+First child executes iteration: 50
+First child executes iteration: 51
+First child executes iteration: 52
+First child executes iteration: 53
+First child executes iteration: 54
+First child executes iteration: 55
+First child executes iteration: 56
+First child executes iteration: 57
+First child executes iteration: 58
+First child executes iteration: 59
+First child executes iteration: 60
+First child executes iteration: 61
+First child executes iteration: 62
+First child executes iteration: 63
+First child executes iteration: 64
+First child executes iteration: 65
+First child executes iteration: 66
+First child executes iteration: 67
+First child executes iteration: 68
+First child executes iteration: 69
+First child executes iteration: 70
+First child executes iteration: 71
+First child executes iteration: 72
+First child executes iteration: 73
+First child executes iteration: 74
+First child executes iteration: 75
+First child executes iteration: 76
+First child executes iteration: 77
+First child executes iteration: 78
+First child executes iteration: 79
+First child executes iteration: 80
+First child executes iteration: 81
+First child executes iteration: 82
+First child executes iteration: 83
+First child executes iteration: 84
+First child executes iteration: 85
+First child executes iteration: 86
+First child executes iteration: 87
+First child executes iteration: 88
+First child executes iteration: 89
+First child executes iteration: 90
+First child executes iteration: 91
+First child executes iteration: 92
+First child executes iteration: 93
+First child executes iteration: 94
+First child executes iteration: 95
+First child executes iteration: 96
+First child executes iteration: 97
+First child executes iteration: 98
+First child executes iteration: 99
+First child executes iteration: 100
+First child dies quietly.
+Second child is born, my pid is 2034
+Second child executes iteration: 1
+Second child executes iteration: 2
+Second child executes iteration: 3
+Second child executes iteration: 4
+Second child executes iteration: 5
+Second child executes iteration: 6
+Second child executes iteration: 7
+Second child executes iteration: 8
+Second child executes iteration: 9
+Second child executes iteration: 10
+Second child executes iteration: 11
+Second child executes iteration: 12
+Second child executes iteration: 13
+Second child executes iteration: 14
+Second child executes iteration: 15
+Second child executes iteration: 16
+Second child executes iteration: 17
+Second child executes iteration: 18
+Second child executes iteration: 19
+Second child executes iteration: 20
+Second child executes iteration: 21
+Second child executes iteration: 22
+Second child executes iteration: 23
+Second child executes iteration: 24
+Second child executes iteration: 25
+Second child executes iteration: 26
+Second child executes iteration: 27
+Second child executes iteration: 28
+Second child executes iteration: 29
+Second child executes iteration: 30
+Second child executes iteration: 31
+Second child executes iteration: 32
+Second child executes iteration: 33
+Second child executes iteration: 34
+Second child executes iteration: 35
+Second child executes iteration: 36
+Second child executes iteration: 37
+Second child executes iteration: 38
+Second child executes iteration: 39
+Second child executes iteration: 40
+Second child executes iteration: 41
+Second child executes iteration: 42
+Second child executes iteration: 43
+Second child executes iteration: 44
+Second child executes iteration: 45
+Second child executes iteration: 46
+Second child executes iteration: 47
+Second child executes iteration: 48
+Second child executes iteration: 49
+Second child executes iteration: 50
+Second child executes iteration: 51
+Second child executes iteration: 52
+Second child executes iteration: 53
+Second child executes iteration: 54
+Second child executes iteration: 55
+Second child executes iteration: 56
+Second child executes iteration: 57
+Second child executes iteration: 58
+Second child executes iteration: 59
+Second child executes iteration: 60
+Second child executes iteration: 61
+Second child executes iteration: 62
+Second child executes iteration: 63
+Second child executes iteration: 64
+Second child executes iteration: 65
+Second child executes iteration: 66
+Second child executes iteration: 67
+Second child executes iteration: 68
+Second child executes iteration: 69
+Second child executes iteration: 70
+Second child executes iteration: 71
+Second child executes iteration: 72
+Second child executes iteration: 73
+Second child executes iteration: 74
+Second child executes iteration: 75
+Second child executes iteration: 76
+Second child executes iteration: 77
+Second child executes iteration: 78
+Second child executes iteration: 79
+Second child executes iteration: 80
+Second child executes iteration: 81
+Second child executes iteration: 82
+Second child executes iteration: 83
+Second child executes iteration: 84
+Second child executes iteration: 85
+Second child executes iteration: 86
+Second child executes iteration: 87
+Second child executes iteration: 88
+Second child executes iteration: 89
+Second child executes iteration: 90
+Second child executes iteration: 91
+Second child executes iteration: 92
+Second child executes iteration: 93
+Second child executes iteration: 94
+Second child executes iteration: 95
+Second child executes iteration: 96
+Second child executes iteration: 97
+Second child executes iteration: 98
+Second child executes iteration: 99
+Second child executes iteration: 100
+Second child dies quietly.
+Parent process dies quietly.
+</code></pre></div>
+<h2 id="week-4-discussion-memory-management">Week 4 Discussion - Memory Management</h2>
+<h3 id="question_6">Question</h3>
+<p>Design a memory management scheme for a 64 bit architecture,  </p>
+<p>using various types of paging and/or segmentation available.  </p>
+<p>Then highlight its advantages and disadvantages.  </p>
+<p>Your scheme must be different from your colleagues' schemes.  </p>
+<h3 id="answer_5">Answer</h3>
+<p><a href="../assets/CMSC412_hw4solved.pdf">CMSC412_hw4solved.pdf</a>  </p>
+<h2 id="week-5-discussion-file-systems">Week 5 Discussion - File Systems</h2>
+<h3 id="question_7">Question</h3>
+<p>Imagine a new file system structure, describe it (and how it would work), give examples of its advantages and disadvantages.  </p>
+<p>Shortly describe how you would implement it.  </p>
+<p>Hint: consider various data structures that you are familiar with and start from there.  </p>
+<h3 id="github-repository">GitHub Repository</h3>
+<p><a href="https://github.com/yujishimojo/CMSC412_FileSystemTest">https://github.com/yujishimojo/CMSC412_FileSystemTest</a>  </p>
+<ul>
+<li>FileSystemTest.java</li>
+</ul>
+<h2 id="week-6-discussion-disk-scheduling">Week 6 Discussion - Disk Scheduling</h2>
+<h3 id="question_8">Question</h3>
+<p>Pick one disk scheduling algorithm and give us your opinion about it; use different points of view (interactive/batch, slow/fast, easy/difficult to implement/understand, etc.)  </p>
+<p>The post should reflect your own understanding, use your own words (don't repeat paragraphs from the online material or the textbook).  </p>
+<p>If you pick an algorithm that was already chosen (and posted) by another colleague, your post should be original (try covering different angles, give some examples, etc.).   </p>
+<p>OR (optional): Suggest a new disk scheduling algorithm. Show its advantages and disadvantages.  </p>
+<h3 id="answer_6">Answer</h3>
+<p>I think LOOK is the most efficient among disk scheduling algorithms. One of the biggest advantages of this algorithm is that the number of times that the disk head turns for its direction is at most one. Definitely, accessing cylinders sequentially is more efficient than moving backward and forward.  </p>
+<p>However, the total distance by using LOOK changes a lot depending on whether the head firstly moves backward or forward.  </p>
+<p>Therefore, I propose a variant of SSTF scheduling algorithm which the disk head firstly moves to an end nearer the current position, and then it moves to the closest cylinder same as SSTF.  </p>
+<h2 id="homework-6">Homework 6</h2>
+<h3 id="question_9">Question</h3>
+<p>Suppose that a disk drive has 5000 cylinders, numbered 0 to 4999. The drive is currently serving a request at cylinder 108. The queue of pending requests is:  </p>
+<p>170, 137, 910, 1707, 848, 1309, 432, 1021, 25, 1720, 135.  </p>
+<p>Starting from the current head position, what is the total distance (in cylinders) that the disk arm moves to satisfy all the pending requests for each of the following algorithms:  </p>
+<p>1. FCFS<br />
+2. SSTF<br />
+3. SCAN<br />
+4. C-SCAN<br />
+5. LOOK<br />
+6. C-LOOK  </p>
+<p>Please provide detailed calculations, not just the final answer.  </p>
+<p>PS: for some algorithms (SCAN, LOOK) there are two solutions not just one. Please provide both solutions for these algorithms.  </p>
+<h3 id="answer_7">Answer</h3>
+<p><a href="../assets/CMSC412_Homework6.pdf">CMSC412_Homework6.pdf</a>  </p>
+<h2 id="week-7-discussion-security">Week 7 Discussion - Security</h2>
+<h3 id="question_10">Question</h3>
+<p>1. Encrypt the phrase "My name is _full_name_" using Caesar's cipher described in Module 6 Commentary (use you actual full name instead of "_full_name_", and the English alphabet instead of the Latin alphabet).  </p>
+<p>2. Shortly describe the security problems that you encountered during your professional activity and how did you solve them.  </p>
+<h3 id="answer_8">Answer</h3>
+<p>1. Encrypt the phrase "My name is _full_name_" using Caesar's cipher described in Module 6 Commentary (use you actual full name instead of "_full_name_", and the English alphabet instead of the Latin alphabet).  </p>
+<p>I encrypted "My name is Yuji Shimojo" by applying K = 8 as below.  </p>
+<p>A B C D E F G H I J K L M N O P Q R S T U V W X Y Z<br />
+I J K L M N O P Q R S T U V W X Y Z A B C D E F G H  </p>
+<p>My name was turned into "Ug vium qa Gcrq Apquwrw."  </p>
+<p>2. Shortly describe the security problems that you encountered during your professional activity and how did you solve them.  </p>
+<p>Because the number of letters is same as before encryption, the information volume of the original letters can be easily guessed.  </p>
+<p>Also, the same set of rules is applied to all the letters, so that if the value of K for the original letters is decoded, all the information will be uncovered.  </p>
+<h2 id="week-8-discussion-lessons-learned">Week 8 Discussion - Lessons Learned</h2>
+<h3 id="question_11">Question</h3>
+<p>What topics in this course did you find the most interesting and possibly applicable to the work you envision in the future? Explain how you would use what you learned?  </p>
+<p>Should you have a chance to participate in the design and implementation of a new Operating System, what course of action would you follow, what features would you advocate for, what algorithms would you include, etc.?  </p>
+<h3 id="answer_9">Answer</h3>
+<p><a href="../assets/CMSC412_FinalProject.pdf">CMSC412_FinalProject.pdf</a>  </p>
+<h3 id="github-repository_1">GitHub Repository</h3>
+<p><a href="https://github.com/yujishimojo/CMSC412_DemandPagingSimulator">https://github.com/yujishimojo/CMSC412_DemandPagingSimulator</a>  </p>
+<ul>
+<li>DemandPagingSimulator.java</li>
+</ul>
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+        </div>
+        
+          <a href="#" class="md-top md-icon" data-md-component="top" hidden>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12Z"/></svg>
+            Back to top
+          </a>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+    <nav class="md-footer__inner md-grid" aria-label="Footer" >
+      
+        
+        <a href="../hist364-emergence-of-modern-america-1900-to-1945/" class="md-footer__link md-footer__link--prev" aria-label="Previous: HIST364 - Emergence of Modern America 1900 to 1945" rel="prev">
+          <div class="md-footer__button md-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+          </div>
+          <div class="md-footer__title">
+            <div class="md-ellipsis">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              HIST364 - Emergence of Modern America 1900 to 1945
+            </div>
+          </div>
+        </a>
+      
+      
+        
+        <a href="../cmis330-software-engineering-principles-and-techniques/" class="md-footer__link md-footer__link--next" aria-label="Next: CMIS330 - Software Engineering Principles and Techniques" rel="next">
+          <div class="md-footer__title">
+            <div class="md-ellipsis">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              CMIS330 - Software Engineering Principles and Techniques
+            </div>
+          </div>
+          <div class="md-footer__button md-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11H4Z"/></svg>
+          </div>
+        </a>
+      
+    </nav>
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    <script id="__config" type="application/json">{"base": "..", "features": ["navigation.expand", "navigation.top"], "search": "../assets/javascripts/workers/search.16e2a7d4.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.config.lang": "en", "search.config.pipeline": "trimmer, stopWordFilter", "search.config.separator": "[\\s\\-]+", "search.placeholder": "Search", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version.title": "Select version"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.5a2dcb6a.min.js"></script>
+      
+    
+    
+  </body>
+</html>
